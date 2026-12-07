@@ -13,6 +13,31 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Verify Apple API
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+        run: |
+          gem install jwt --no-document
+          ruby -rjwt -ropenssl -e '
+            key = OpenSSL::PKey.read(ENV.fetch("PRIVATE_KEY"))
+            token = JWT.encode(
+              {iss: ENV.fetch("ISSUER_ID"),
+               exp: Time.now.to_i + 600,
+               aud: "appstoreconnect-v1"},
+              key, "ES256",
+              {kid: ENV.fetch("KEY_ID"), typ: "JWT"}
+            )
+            File.write("/tmp/apple-token", token)
+          '
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer $(cat /tmp/apple-token)" \
+            "https://api.appstoreconnect.apple.com/v1/apps?limit=1" \
+            -o /dev/null
+          rm -f /tmp/apple-token
+          echo "Apple API authentication successful"
+
       - run: npm install
       - run: npm run build
 
