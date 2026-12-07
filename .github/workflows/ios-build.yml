@@ -1,0 +1,31 @@
+name: iOS Build Check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - run: npm install
+      - run: npm run build
+
+      - name: Install Capacitor
+        run: |
+          npm install @capacitor/core@7 @capacitor/ios@7
+          npm install -D @capacitor/cli@7
+          npx cap init "My Body Report" com.vicfalls99.mybodyreport --web-dir build
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Upload iOS project
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-project
+          path: ios/
