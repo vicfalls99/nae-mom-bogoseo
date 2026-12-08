@@ -1,0 +1,233 @@
+name: iOS Release (App Store Connect)
+
+# 실행: GitHub → Actions → "iOS Release (App Store Connect)" → Run workflow
+# 서명 방식: Xcode 자동 서명 + Apple 클라우드 관리 배포 인증서
+#   → P12 파일, 인증서 설치, 프로비저닝 프로파일 수동 관리가 필요 없음.
+#   → 필요한 것은 이미 등록된 GitHub Secrets 3개뿐:
+#      APP_STORE_CONNECT_KEY_ID / APP_STORE_CONNECT_ISSUER_ID / APP_STORE_CONNECT_PRIVATE_KEY
+#   → 단, API 키의 역할(Role)이 "Admin" 이어야 클라우드 배포 서명이 됩니다.
+
+on:
+  workflow_dispatch:
+    inputs:
+      marketing_version:
+        description: "앱 버전 (App Store에 보이는 번호, 예: 1.0.0)"
+        required: true
+        default: "1.0.0"
+      build_number:
+        description: "빌드 번호 (비워 두면 자동 증가). 같은 버전 안에서 매번 커져야 함"
+        required: false
+        default: ""
+      upload:
+        description: "App Store Connect에 업로드할까요? (false면 IPA만 만들어 보관)"
+        type: boolean
+        required: true
+        default: true
+
+env:
+  APP_NAME: "My Body Report"
+  BUNDLE_ID: "com.vicfalls99.mybodyreport"   # ios-build.yml의 cap init 값과 동일
+  TEAM_ID: "72AAWQLJF4"
+  WEB_URL: "https://nae-mom-bogoseo.vercel.app"
+  CAPACITOR_VERSION: "7"
+
+concurrency:
+  group: ios-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-26          # Xcode 26 / iOS 26 SDK — 2026-04-28부터 App Store 업로드 필수 조건
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # ── 1. Xcode / SDK 확인 ────────────────────────────────────────
+      - name: Check Xcode and iOS SDK (26 이상 필수)
+        run: |
+          xcodebuild -version
+          SDK=$(xcrun --sdk iphoneos --show-sdk-version)
+          echo "iOS SDK: $SDK"
+          MAJOR=${SDK%%.*}
+          if [ "$MAJOR" -lt 26 ]; then
+            echo "::error::iOS SDK $SDK 로는 업로드할 수 없습니다 (26 이상 필요)."
+            exit 1
+          fi
+
+      # ── 2. API 키 파일 준비 + App Store Connect 사전 검증 ───────────
+      - name: Prepare App Store Connect API key
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          KEY_PATH="$RUNNER_TEMP/keys/AuthKey_${KEY_ID}.p8"
+          printf '%s\n' "$PRIVATE_KEY" > "$KEY_PATH"
+          chmod 600 "$KEY_PATH"
+          echo "ASC_KEY_PATH=$KEY_PATH" >> "$GITHUB_ENV"
+
+      - name: Verify Bundle ID and App record
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: |
+          gem install jwt --no-document >/dev/null
+          TOKEN=$(ruby -rjwt -ropenssl -e '
+            key = OpenSSL::PKey.read(File.read(ENV.fetch("ASC_KEY_PATH")))
+            puts JWT.encode({iss: ENV.fetch("ISSUER_ID"), exp: Time.now.to_i + 600,
+                             aud: "appstoreconnect-v1"}, key, "ES256",
+                            {kid: ENV.fetch("KEY_ID"), typ: "JWT"})')
+          API=https://api.appstoreconnect.apple.com/v1
+          AUTH="Authorization: Bearer $TOKEN"
+
+          # (a) App Store Connect에 이 Bundle ID로 등록된 앱이 있는가
+          curl -sf -H "$AUTH" "$API/apps?filter%5BbundleId%5D=${BUNDLE_ID}&fields%5Bapps%5D=name,bundleId" -o /tmp/app.json
+          COUNT=$(ruby -rjson -e 'puts JSON.parse(File.read("/tmp/app.json"))["data"].size')
+          if [ "$COUNT" = "0" ]; then
+            echo "::error::App Store Connect에 Bundle ID '${BUNDLE_ID}' 인 앱이 없습니다. 등록된 앱 목록:"
+            curl -sf -H "$AUTH" "$API/apps?fields%5Bapps%5D=name,bundleId&limit=50" \
+              | ruby -rjson -e 'JSON.parse(STDIN.read)["data"].each{|a| puts "  - #{a["attributes"]["name"]}: #{a["attributes"]["bundleId"]}"}'
+            echo "→ 위 목록의 Bundle ID를 이 파일 상단 env.BUNDLE_ID에 넣고 다시 실행하세요."
+            exit 1
+          fi
+          ruby -rjson -e 'a=JSON.parse(File.read("/tmp/app.json"))["data"][0]; puts "앱 확인: #{a["attributes"]["name"]} (id #{a["id"]})"'
+
+          # (b) 다음 빌드 번호 계산: 이미 올라간 빌드보다 커야 함
+          curl -sf -H "$AUTH" "$API/builds?filter%5Bapp%5D=$(ruby -rjson -e 'puts JSON.parse(File.read("/tmp/app.json"))["data"][0]["id"]')&sort=-uploadedDate&limit=50&fields%5Bbuilds%5D=version" -o /tmp/builds.json || echo '{"data":[]}' > /tmp/builds.json
+          LAST=$(ruby -rjson -e 'v=JSON.parse(File.read("/tmp/builds.json"))["data"].map{|b| b["attributes"]["version"].to_i}.max; puts v || 0')
+          if [ -n "${{ inputs.build_number }}" ]; then
+            BUILD="${{ inputs.build_number }}"
+          else
+            BUILD=$(( LAST > ${{ github.run_number }} ? LAST + 1 : ${{ github.run_number }} ))
+          fi
+          echo "마지막 업로드 빌드: $LAST → 이번 빌드: $BUILD"
+          echo "BUILD_NUMBER=$BUILD" >> "$GITHUB_ENV"
+
+      # ── 3. 웹 빌드 + Capacitor iOS 프로젝트 생성 ────────────────────
+      - name: Build web app
+        run: |
+          npm install
+          npm run build
+
+      - name: Create Capacitor iOS project
+        run: |
+          npm install @capacitor/core@${CAPACITOR_VERSION} @capacitor/ios@${CAPACITOR_VERSION}
+          npm install -D @capacitor/cli@${CAPACITOR_VERSION}
+
+          # AI 보고서(/api/report)는 Vercel 서버에서 출처(Origin) 확인을 하므로,
+          # 앱이 실제 사이트 주소에서 화면을 불러오도록 server.url을 지정한다.
+          # (앱 안에 묶인 파일로만 열면 /api/report 호출이 실패함)
+          cat > capacitor.config.json <<EOF
+          {
+            "appId": "${BUNDLE_ID}",
+            "appName": "${APP_NAME}",
+            "webDir": "build",
+            "server": { "url": "${WEB_URL}", "cleartext": false },
+            "ios": { "contentInset": "automatic", "backgroundColor": "#1A2744" }
+          }
+          EOF
+
+          pod --version || sudo gem install cocoapods --no-document
+          npx cap add ios
+          npx cap sync ios
+          npx cap --version
+
+      - name: Configure iOS project (version, icon, iPhone only, export compliance)
+        run: |
+          PLIST=ios/App/App/Info.plist
+          plutil -replace CFBundleDisplayName -string "내 몸 보고서" "$PLIST"
+          plutil -replace CFBundleShortVersionString -string "${{ inputs.marketing_version }}" "$PLIST"
+          plutil -replace CFBundleVersion -string "${BUILD_NUMBER}" "$PLIST"
+          # 표준 HTTPS만 사용 → 수출 규정(암호화) 질문 자동 처리
+          plutil -replace ITSAppUsesNonExemptEncryption -bool NO "$PLIST"
+          plutil -lint "$PLIST"
+
+          # 아이폰 전용 (아이패드 스크린샷 요구 방지)
+          sed -i '' 's/TARGETED_DEVICE_FAMILY = "1,2";/TARGETED_DEVICE_FAMILY = 1;/g' ios/App/App.xcodeproj/project.pbxproj
+
+          # 앱 아이콘: 1024x1024, 투명도 없음 (Capacitor 기본 아이콘 교체)
+          ICONSET=ios/App/App/Assets.xcassets/AppIcon.appiconset
+          if [ -f resources/icon-1024.png ]; then SRC=resources/icon-1024.png; else SRC=public/launchericon-512x512.png; fi
+          for f in "$ICONSET"/*.png; do
+            sips -s format png -z 1024 1024 "$SRC" --out "$f" >/dev/null
+          done
+          echo "아이콘 원본: $SRC"
+
+      # ── 4. Archive (서명 없이) → Export (클라우드 자동 서명) ───────
+      - name: Archive
+        run: |
+          xcodebuild archive \
+            -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            DEVELOPMENT_TEAM="$TEAM_ID" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            | tee "$RUNNER_TEMP/archive.log" | grep -E "error:|warning: .*deprecated|ARCHIVE (SUCCEEDED|FAILED)" || true
+          test -d "$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app" || { tail -80 "$RUNNER_TEMP/archive.log"; exit 1; }
+
+      - name: Export signed IPA (and upload)
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: |
+          DEST=export
+          [ "${{ inputs.upload }}" = "true" ] && DEST=upload
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>${DEST}</string>
+            <key>teamID</key><string>${TEAM_ID}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          EOF
+
+          set -o pipefail
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$KEY_ID" \
+            -authenticationKeyIssuerID "$ISSUER_ID" 2>&1 | tee "$RUNNER_TEMP/export.log" || {
+              if grep -qiE "cloud|certificate|permission|not authorized|role" "$RUNNER_TEMP/export.log"; then
+                echo "::error::클라우드 서명 실패 — API 키 역할이 Admin인지 확인하세요 (Users and Access → Integrations → App Store Connect API)."
+              fi
+              exit 1; }
+
+          if [ "$DEST" = "upload" ]; then
+            echo "### ✅ App Store Connect 업로드 완료" >> "$GITHUB_STEP_SUMMARY"
+            echo "버전 ${{ inputs.marketing_version }} (빌드 ${BUILD_NUMBER}) — 10~30분 후 TestFlight 탭에 표시됩니다." >> "$GITHUB_STEP_SUMMARY"
+          else
+            ls -la "$RUNNER_TEMP/export"
+          fi
+
+      - name: Keep IPA / logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-release-${{ inputs.marketing_version }}-${{ env.BUILD_NUMBER }}
+          path: |
+            ${{ runner.temp }}/export/*.ipa
+            ${{ runner.temp }}/export/*.log
+            ${{ runner.temp }}/archive.log
+            ${{ runner.temp }}/export.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Clean up key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
