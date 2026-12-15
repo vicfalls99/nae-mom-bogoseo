@@ -1,0 +1,25 @@
+// 미리보기의 실제 /api/report 응답(영어)을 검사한다
+const fs = require("fs");
+const REG = require("../src/healthSources.json");
+const r = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+const out = [];
+const ok = (c, m) => { out.push(`${c ? "PASS" : "FAIL"} ${m}`); return c; };
+let all = true;
+all &= ok(typeof r.report === "string" && r.report.length > 200, `report present (${(r.report || "").length} chars), complete=${r.complete}`);
+const t = r.report || "";
+all &= ok(!/[가-힣]/.test(t), "English only (no Hangul)");
+const sec = t.split("[ One Step Starting Today ]")[1] || "";
+const body = sec.split(/\n\[ /)[0];
+const items = body.split("\n").filter(l => /^[①-⑤]/.test(l));
+all &= ok(items.length >= 1, `practice items: ${items.length}`);
+all &= ok(items.every(l => /\[\d+\]/.test(l)), "every practice item has citation number");
+all &= ok(!/\[(P|S)\s*:/i.test(t), "no raw tags left");
+all &= ok(!/https?:\/\/|www\./i.test(t), "no URLs in AI text");
+const src = Array.isArray(r.sources) ? r.sources : [];
+all &= ok(src.length >= 1 && src.every(s => REG.sources[s.id]), `sources all in registry: ${src.map(s => s.n + ":" + s.id).join(", ")}`);
+const cited = [...new Set([...t.matchAll(/\[(\d+)\]/g)].map(m => +m[1]))];
+all &= ok(cited.every(n => src.some(s => s.n === n)), `cited numbers map to sources: ${cited.join(",")}`);
+all &= ok(/not a medical diagnosis/.test(t), "disclaimer line present");
+console.log("----- REPORT -----\n" + t + "\n------------------");
+console.log(out.join("\n"));
+process.exit(all ? 0 : 1);
