@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { SourceList, SafetyNote, AiSources, SourcesScreen } from "./HealthSources";
 
 const T = {
   navy:"#1A2744", dk:"#111B33", lt:"#243260",
@@ -10,181 +11,210 @@ const SESSIONS = {
   sleep: [
     {
       id:"sleep1", cat:"sleep", title:"Melatonin — The Darkness Hormone",
-      science:"Melatonin is released from the pineal gland when light disappears. Sleep is not a matter of willpower — it's molecular. The deeper the darkness, the more melatonin flows. Trust the night.",
-      formula:"Serotonin → Melatonin (C₁₃H₁₆N₂O₂) · Pineal gland · Light-sensitive",
+      science:"When it gets dark, the brain (pineal gland) makes melatonin. Melatonin helps set the body's 24-hour clock and supports sleep. Bright light at night can block it. Keep your nights dark.",
+      formula:"Serotonin → Melatonin (C₁₃H₁₆N₂O₂) · Pineal gland · Made in darkness, suppressed by light at night",
       visual:"🌑",
-      yoga:{name:"Legs Up the Wall + Shavasana", breath:"Inhale 4 counts / Exhale 8 counts", duration:90, cue:"Close your eyes. In the darkness, melatonin begins to flow."},
+      yoga:{name:"Legs Up the Wall + Shavasana", breath:"Inhale 4 counts / Exhale 8 counts", duration:90, cue:"Close your eyes. Darkness is the signal for melatonin."},
       craft:"Draw a crescent moon. The waxing and waning form — the rhythm of melatonin.",
+      caution:"If you have glaucoma or high blood pressure, or are pregnant, check with your clinician before legs-up poses.",
+      src:["nccih-melatonin", "cdc-sleep", "nccih-yoga"],
     },
     {
       id:"sleep2", cat:"sleep", title:"The Glymphatic System — Brain Cleanse",
-      science:"While you sleep, cerebrospinal fluid flows through the brain clearing amyloid plaques. Sleep deprivation raises Alzheimer's risk — sleep washes the brain.",
-      formula:"NREM Stage 3 · Glymphatic flow · Amyloid-β clearance · 7-9 hours",
+      science:"In mouse studies, cerebrospinal fluid flowed through brain tissue during sleep and cleared waste such as β-amyloid faster. Research in humans is ongoing, and adults are advised to sleep 7 or more hours a night.",
+      formula:"Non-REM sleep · Glymphatic flow · β-amyloid clearance (mouse study) · Adults: 7+ hours (7–9 depending on age)",
       visual:"💤",
-      yoga:{name:"Yoga Nidra — Sleep Preparation", breath:"Completely natural breathing", duration:120, cue:"Release each body part one by one. The brain begins its nightly cleaning."},
+      yoga:{name:"Yoga Nidra — Sleep Preparation", breath:"Completely natural breathing", duration:120, cue:"Release each body part one by one. You are preparing for restful sleep."},
       craft:"Draw rivers flowing through the brain. Glymphatic — the night's cleaning crew.",
+      src:["xie-2013", "cdc-sleep", "nccih-relaxation"],
     },
   ],
   breath: [
     {
       id:"breath1", cat:"breath", title:"Diaphragm — The Engine of Breath",
-      science:"Breathing is muscular work. When the diaphragm descends, air enters; when it rises, air leaves — the most tireless muscle, the most faithful flame.",
+      science:"Breathing is muscular work. When the diaphragm descends, air enters; when it rises, air leaves. Slow, deep belly breathing can evoke the relaxation response, slowing breathing and heart rate.",
       formula:"Dome-shaped muscle · Contract→flat→thorax↑ · Relax→dome→thorax↓",
       visual:"⌒",
       yoga:{name:"Diaphragmatic Breathing", breath:"Inhale — belly pushes out / Exhale — belly draws in", duration:90, cue:"Place hands on your belly. When the diaphragm drops, the belly expands."},
       craft:"Draw a dome rising and falling. The dance of the diaphragm.",
+      src:["nccih-relaxation", "gerritsen-2018"],
     },
     {
       id:"breath2", cat:"breath", title:"Slow Breathing — Healing at 0.1Hz",
-      science:"Five breaths per minute. Inhale 5 seconds, exhale 5 seconds. At this rhythm, heart, breath, and blood pressure resonate — the whole body becomes one wave.",
-      formula:"5-6 breaths/min (0.1Hz) · HRV maximized · Vagus nerve activated",
+      science:"Studies show that breathing slower than 10 times a minute increases heart rate variability (HRV) and promotes relaxation. Inhale 5 seconds, exhale 5 seconds — six breaths a minute. The whole body becomes one slow wave.",
+      formula:"Slow breathing (<10/min, e.g., 6/min) · Heart rate variability (HRV)↑ · Relaxation response",
       visual:"≋",
-      yoga:{name:"Sama Vritti (Equal Breathing)", breath:"Inhale 5s / Exhale 5s · 6 per minute", duration:120, cue:"The heart slows to follow the breath. The whole body becomes one wave."},
+      yoga:{name:"Sama Vritti (Equal Breathing)", breath:"Inhale 5s / Exhale 5s · 6 per minute", duration:120, cue:"Feel your body settle with each breath. If you feel dizzy, return to normal breathing."},
       craft:"Draw one slow, large wave. The rhythm of resonance breathing.",
+      caution:"If you feel dizzy or short of breath, return to normal breathing right away.",
+      src:["zaccaro-2018", "nccih-relaxation"],
     },
   ],
   brain: [
     {
       id:"brain1", cat:"brain", title:"Synapse — Neurons in Dialogue",
       science:"Neurons don't connect directly. They release neurotransmitters into the synaptic cleft — this chemical conversation creates thoughts, emotions, and memories.",
-      formula:"Action potential → Ca²⁺ influx → Vesicle release → Neurotransmitters → EPSP/IPSP",
+      formula:"Action potential → Ca²⁺ influx → Vesicle release → Neurotransmitters → Excitatory/Inhibitory signals · Humming: nasal nitric oxide↑ (study)",
       visual:"—·—",
-      yoga:{name:"Brahmari (Humming Bee Breath)", breath:"Inhale / Exhale with 'mmm' hum", duration:60, cue:"Vibration resonates inside the skull. Neurons are in conversation."},
+      yoga:{name:"Brahmari (Humming Bee Breath)", breath:"Inhale / Exhale with 'mmm' hum", duration:60, cue:"Gather your attention on the vibration inside your head. With the sound, the mind settles in one place."},
       craft:"Draw pre- and post-synaptic neurons with the gap between. The language of connection.",
+      src:["ninds-neuron", "weitzberg-2002"],
     },
     {
       id:"brain2", cat:"brain", title:"Neuroplasticity — The Brain Changes",
-      science:"Learning means synapses getting stronger. The more you repeat, the thicker the connections — right now, this practice is physically changing your brain.",
-      formula:"LTP (Long-Term Potentiation) · Hebb's Law · Hippocampus → Cortex consolidation",
+      science:"When we learn and repeat, connections between neurons (synapses) can become stronger for a long time. This is called long-term potentiation (LTP), studied as a basis of learning and memory. Learning an unfamiliar movement is learning time for the brain too.",
+      formula:"Long-term potentiation (LTP) · Hebb's rule · Hippocampus — a synaptic model of learning and memory",
       visual:"∞",
-      yoga:{name:"Try One New Pose", breath:"Inhale — 'neuro' / Exhale — 'plasticity'", duration:60, cue:"This awkward, unfamiliar feeling — new synapses are forming right now."},
+      yoga:{name:"Try One New Pose", breath:"Inhale — 'neuro' / Exhale — 'plasticity'", duration:60, cue:"This awkward, unfamiliar feeling — it's what learning something new feels like. Go slowly."},
       craft:"Draw ∞ in one stroke. The infinite capacity of the brain to change.",
+      src:["bliss-1993", "ninds-neuron"],
     },
   ],
   gut: [
     {
-      id:"gut1", cat:"gut", title:"Gut Microbiome — The Second Immune System",
-      science:"100 trillion microorganisms live in the gut. Diversity equals health. Fermented foods and fiber feed them — a healthy gut means a healthy brain.",
-      formula:"100 trillion microbes · Short-chain fatty acids (SCFA) · Gut-brain axis",
+      id:"gut1", cat:"gut", title:"Gut Microbes — A Small Ecosystem Within",
+      science:"About 38 trillion bacteria live in your body, mostly in the gut — about as many as your own cells. In a study, people who ate more fermented foods developed a more diverse gut microbiome and lower inflammatory markers.",
+      formula:"~38 trillion bacteria (70 kg adult estimate) · Mostly in the colon · Fermented foods → diversity↑ (study)",
       visual:"🦠",
-      yoga:{name:"Apanasana (Knee-to-Chest)", breath:"Inhale / Exhale — draw knees to chest", duration:60, cue:"The abdomen is compressed, stimulating the gut. Peristalsis activates."},
-      craft:"Draw diverse microorganisms filling the intestine. Diversity is health.",
+      yoga:{name:"Apanasana (Knee-to-Chest)", breath:"Inhale / Exhale — draw knees to chest", duration:60, cue:"Gently draw your knees toward your chest. Feel a comfortable pressure on your belly."},
+      craft:"Draw diverse microorganisms filling the intestine. Diversity is a living forest.",
+      src:["sender-2016", "wastyk-2021"],
     },
     {
       id:"gut2", cat:"gut", title:"Serotonin — Born in the Gut",
-      science:"90% of serotonin is produced in the gut, not the brain. Calm rises from the body's center — gut health is mental health.",
-      formula:"Tryptophan → 5-HTP → Serotonin (C₁₀H₁₂N₂O) · Enterochromaffin cells",
+      science:"More than 90% of the body's serotonin is made in the gut, not the brain. Gut serotonin helps with gut movement and platelet function, and gut bacteria help regulate its production. The gut–brain connection is an active field of research.",
+      formula:"Tryptophan → 5-HTP → Serotonin (C₁₀H₁₂N₂O) · Enterochromaffin cells · Regulated by gut bacteria",
       visual:"≈",
-      yoga:{name:"Sukhasana + Belly Breathing", breath:"Inhale — belly expands / Exhale — belly contracts", duration:90, cue:"Feel deep in your abdomen. The gut is making serotonin right now."},
-      craft:"Draw a wave-like curve. The rhythm of peristalsis — serotonin's dance.",
+      yoga:{name:"Sukhasana + Belly Breathing", breath:"Inhale — belly expands / Exhale — belly contracts", duration:90, cue:"Feel deep in your abdomen. Breathe in and out slowly and comfortably."},
+      craft:"Draw a wave-like curve. The rhythm of a moving gut.",
+      src:["yano-2015", "nccih-relaxation"],
     },
   ],
   movement: [
     {
       id:"move1", cat:"movement", title:"Muscle Hypertrophy — How Muscles Grow",
-      science:"Exercise damages muscle fibers. As those wounds heal, the muscle grows thicker. Destruction is the condition for growth — the body's paradox.",
-      formula:"Resistance exercise → Micro-tears → Satellite cell activation → Protein synthesis↑",
+      science:"Resistance exercise puts mechanical tension and small damage on muscle fibers. As the body recovers, satellite cells activate and protein synthesis rises, so muscles can grow. Breaking down is the condition for growth.",
+      formula:"Resistance training → Mechanical tension · micro-damage · metabolic stress → Satellite cells → Protein synthesis↑ · Strength training 2+ days/week (WHO)",
       visual:"↑M",
-      yoga:{name:"Warrior II — Hold 2 Minutes", breath:"Inhale — 'damage' / Exhale — 'rebuild'", duration:90, cue:"The thighs are burning. This is micro-tearing. Tomorrow this place will be stronger."},
+      yoga:{name:"Warrior II — Comfortable Hold", breath:"Inhale — 'damage' / Exhale — 'rebuild'", duration:90, cue:"Your thighs warm up — that's your muscles working. Stop right away if you feel sharp pain."},
       craft:"Draw a cracked line and a thicker line filling it. Damage and rebuilding.",
+      caution:"Stop immediately if you feel sharp joint pain. Keep your front knee from moving past your toes.",
+      src:["schoenfeld-2010", "who-guidelines-2020", "nccih-yoga"],
     },
     {
-      id:"move2", cat:"movement", title:"Zone 2 — Training the Mitochondria",
-      science:"At a conversational intensity, mitochondria train most efficiently. 150 minutes per week adds 5-7 years to healthspan.",
-      formula:"60-70% max HR · Lactate <2mmol/L · Mitochondrial density↑ · Fat oxidation↑",
+      id:"move2", cat:"movement", title:"Zone 2 — Exercise You Can Talk Through",
+      science:"Moderate intensity means you can talk but not sing (the talk test). WHO recommends 150–300 minutes of moderate aerobic activity a week for adults. Regular activity lowers the risk of death, cardiovascular disease and type 2 diabetes.",
+      formula:"Moderate = can talk, can't sing · 150–300 min/week (WHO) · Some activity is better than none",
       visual:"Z2",
-      yoga:{name:"Sun Salutation — Zone 2 Pace", breath:"Nasal breathing maintained · Conversational pace", duration:90, cue:"Sweating but can still talk. Fat is burning. Mitochondria are growing."},
-      craft:"Draw a heart rate zone chart. Zone 2 — the optimal zone for fat burning.",
+      yoga:{name:"Sun Salutation — Zone 2 Pace", breath:"Easy nasal breathing · Conversational pace", duration:90, cue:"Sweating but still able to talk. If you're too out of breath, slow down."},
+      craft:"Draw the talk test. Talking yes, singing no — that's Zone 2.",
+      caution:"Stop and seek medical advice if you have chest pain, severe breathlessness or dizziness.",
+      src:["who-activity", "who-guidelines-2020", "cdc-intensity"],
     },
   ],
   pain: [
     {
       id:"pain1", cat:"pain", title:"Fascia — The Body's Web",
-      science:"Fascia is the web connecting the entire body. When shoulders tighten, the back aches; when soles harden, the neck pulls — everything is connected.",
-      formula:"Collagen · Elastin · Matrix · Continuous full-body structure · Tension transfer",
+      science:"Fascia is connective tissue made mostly of collagen. It surrounds and supports muscles, tendons, bones and organs and forms a web throughout the body. Everything is connected.",
+      formula:"Collagen · Elastin · Ground substance · A continuous body-wide connective tissue layer",
       visual:"~",
       yoga:{name:"Body Scan Meditation", breath:"Inhale — 'connected' / Exhale — 'release'", duration:60, cue:"From feet to crown, one continuous web. Where does it pull? Where is it tight?"},
       craft:"Draw a body silhouette with connecting lines inside — the fascial map.",
+      src:["cleveland-fascia", "nccih-meditation"],
     },
     {
       id:"pain2", cat:"pain", title:"Chronic Inflammation — The Root of Pain",
-      science:"Chronic inflammation burns quietly. It damages blood vessels and creates pain — the common root of modern chronic disease. Exercise, sleep, and diet form the triangle of defense.",
-      formula:"IL-6·TNF-α·CRP chronically elevated · Visceral fat · Sleep deprivation",
+      science:"Chronic inflammation is low-grade inflammation that lingers in the body. It has been linked to chronic diseases such as cardiovascular disease, type 2 diabetes and cancer. Lifestyle factors such as inactivity, poor sleep and diet play a role.",
+      formula:"Inflammatory markers such as CRP · Lifestyle factors: activity · sleep · diet · stress",
       visual:"🔥",
-      yoga:{name:"Child's Pose + Long Exhale", breath:"Inhale 4 counts / Exhale 8 counts", duration:90, cue:"The long exhale activates the vagus nerve and reduces inflammation."},
+      yoga:{name:"Child's Pose + Long Exhale", breath:"Inhale 4 counts / Exhale 8 counts", duration:90, cue:"With each long exhale, feel your back and shoulders soften."},
       craft:"Draw a small flame burning low. Chronic inflammation — invisible, persistent.",
+      src:["furman-2019", "nccih-relaxation"],
     },
   ],
   nutrition: [
     {
       id:"food1", cat:"nutrition", title:"Protein — Protecting Muscle",
-      science:"Without enough protein, muscle is lost. The older you get, the more you need — 30-40g per meal crosses the threshold for muscle synthesis.",
-      formula:"1.6-2.2g per kg bodyweight · Leucine 3g threshold · 30 min post-exercise",
+      science:"Protein is the building material that protects muscle. We need more as we age, and experts recommend at least 1.0–1.2 g per kg of body weight a day for people over 65. Eating enough across the day matters more than the minutes right after exercise.",
+      formula:"Over 65: ≥1.0–1.2 g/kg/day (PROT-AGE) · With strength training, benefit up to ~1.6 g/kg (meta-analysis) · Daily total matters more than timing",
       visual:"🥩",
-      yoga:{name:"Sun Salutation + Post-Workout Protein", breath:"Protein within 30 minutes of exercise", duration:60, cue:"Exercise opens the door to muscle protein synthesis. Protein must enter within 30 minutes."},
-      craft:"Draw the muscle synthesis window. Golden time — 30 minutes post-workout.",
+      yoga:{name:"Sun Salutation + Protein Through the Day", breath:"A protein food at every meal", duration:60, cue:"Exercise signals your muscles. Include a protein food at each meal today."},
+      craft:"Draw three plates for the day and mark the protein on each. Even sharing is strength.",
+      caution:"If you have kidney disease, talk to your clinician before increasing protein.",
+      src:["bauer-2013", "morton-2018", "schoenfeld-2013"],
     },
     {
       id:"food2", cat:"nutrition", title:"Blood Sugar — The Glucose Wave",
-      science:"When blood sugar spikes, insulin spikes too. This rollercoaster exhausts the pancreas — fiber and post-meal movement reduce glucose spikes.",
-      formula:"Fasting glucose <100 · 2hr postprandial <140 · HbA1c <5.7%",
+      science:"When blood sugar rises sharply after a meal, insulin rises too. Studies show that light walking instead of prolonged sitting after meals lowers post-meal glucose and insulin.",
+      formula:"Normal ranges (CDC): Fasting glucose ≤99 mg/dL · A1C below 5.7% · 2-hour glucose tolerance ≤140 mg/dL",
       visual:"📈",
-      yoga:{name:"10-Minute Walk After Meals", breath:"Light and easy · Muscles absorb glucose", duration:60, cue:"10 minutes of movement after eating reduces glucose spikes by 30%."},
-      craft:"Draw a blood glucose graph. Spike vs. gentle curve — the difference fiber makes.",
+      yoga:{name:"Light Walk After Meals", breath:"Light and easy · Muscles absorb glucose", duration:60, cue:"Light movement after eating helps your muscles use glucose."},
+      craft:"Draw a blood glucose graph. A sharp peak vs. a gentle curve — the difference a post-meal walk makes.",
+      caution:"If you take diabetes medication or insulin, watch for low blood sugar symptoms (sweating, shakiness) during exercise.",
+      src:["cdc-diabetes-testing", "buffey-2022"],
     },
   ],
   cardiovascular: [
     {
       id:"heart1", cat:"cardiovascular", title:"The Heart — An Engine That Never Stops",
       science:"The sinoatrial node generates electrical signals. The atria contract, then moments later the ventricles follow — this precise timing pumps blood efficiently.",
-      formula:"SA Node (60-100/min) → AV Node → Bundle of His → Purkinje fibers",
+      formula:"SA node → AV node → Bundle of His → Purkinje fibers · Normal resting heart rate 60–100 bpm",
       visual:"♡",
       yoga:{name:"Hands on Heart — Feel the Beat", breath:"Inhale 4 / Exhale 4 · Sync with heartbeat", duration:60, cue:"Feel the heartbeat with your palm. The rhythm the SA node creates — never stopping since birth."},
       craft:"Draw an ECG waveform. P wave · QRS complex · T wave — the electrical language of the heart.",
+      src:["nhlbi-heartbeat"],
     },
     {
       id:"heart2", cat:"cardiovascular", title:"Atherosclerosis — The Silent Narrowing",
-      science:"LDL accumulates in artery walls. When oxidized, macrophages engulf it. Foam cells pile up into plaque — decades of silent progression.",
-      formula:"LDL oxidation → Foam cells → Plaque → Stenosis · ApoB · Exercise raises HDL",
+      science:"Cholesterol, fat and other substances build up in artery walls as plaque. As plaque grows, arteries narrow, which can lead to heart attack or stroke. It can progress silently for years.",
+      formula:"Cholesterol · fat · blood cells → Plaque → Narrowed arteries · Regular activity lowers cardiovascular risk",
       visual:"⬡",
-      yoga:{name:"Sun Salutation — Zone 2 Cardio", breath:"Conversational pace · 20-30 minutes", duration:90, cue:"Heart rate 130-150. Zone 2 protects the vascular endothelium."},
+      yoga:{name:"Sun Salutation — Conversational Pace", breath:"Can talk, can't sing · Build up gradually", duration:90, cue:"Set your intensity by whether you can talk, not by a heart-rate number."},
       craft:"Draw a normal vessel and a plaque-filled vessel cross-section. Silent narrowing.",
+      caution:"Stop immediately and contact a clinician if you have chest pain, severe breathlessness or dizziness.",
+      src:["nhlbi-atherosclerosis", "who-activity", "cdc-intensity"],
     },
   ],
   lifestyle: [
     {
       id:"life1", cat:"lifestyle", title:"Vagus Nerve — The Wandering Nerve",
-      science:"Starting from the brainstem, it wanders to the heart, lungs, stomach, and intestines — the backbone of the parasympathetic system. A longer exhale activates it and reduces stress.",
-      formula:"Brainstem → Heart·Lungs·Stomach·Gut · 80% afferent · Parasympathetic axis",
+      science:"The vagus nerve runs from the brainstem to the heart, lungs, stomach and intestines — the main pathway of the parasympathetic system. Researchers are studying the idea that slow belly breathing with long exhales stimulates it and calms the body.",
+      formula:"Brainstem → Heart · Lungs · Stomach · Intestines · Parasympathetic · Slow breathing → HRV↑",
       visual:"〜",
-      yoga:{name:"4-7-8 Breathing", breath:"Inhale 4 / Hold 7 / Exhale 8", duration:90, cue:"The 8-count exhale activates the vagus nerve. Feel the heart slowing down."},
+      yoga:{name:"4-7-8 Breathing", breath:"Inhale 4 / Hold 7 / Exhale 8", duration:90, cue:"With the long exhale, feel your heart settle."},
       craft:"Draw a winding line from brain to intestines. The path of the wandering nerve.",
+      caution:"If breath-holding feels uncomfortable or you get dizzy, skip the hold and breathe in for 4, out for 6. Avoid breath-holding if pregnant or if you have heart or lung disease.",
+      src:["gerritsen-2018", "zaccaro-2018"],
     },
     {
       id:"life2", cat:"lifestyle", title:"Stress and Resilience",
-      science:"Stress isn't bad. Acute stress improves performance — chronic stress is the problem. Resilience processes the same stress differently. It can be trained.",
-      formula:"HPA axis: CRH→ACTH→Cortisol · Chronic → hippocampal atrophy · Immune↓",
+      science:"Short-term stress helps us respond to challenges. But when it lasts, it can affect sleep and the immune, digestive and cardiovascular systems. Exercise, regular meals and sleep, and relaxation such as deep breathing help us cope.",
+      formula:"HPA axis: CRH → ACTH → Cortisol · Coping: exercise · sleep · relaxation breathing",
       visual:"⇄",
-      yoga:{name:"4-7-8 Breathing — Lower Cortisol", breath:"Inhale 4 / Hold 7 / Exhale 8", duration:90, cue:"The long exhale lowers cortisol. The switch that turns off the stress response."},
-      craft:"Draw a stress curve. Acute stress raises performance; chronic stress destroys — an inverted U.",
+      yoga:{name:"4-7-8 Breathing — Relaxation Practice", breath:"Inhale 4 / Hold 7 / Exhale 8", duration:90, cue:"Let your shoulders drop with each long exhale. If stress is disrupting daily life, talk to a professional."},
+      craft:"Draw a stress curve. Short stress gives strength; stress that lasts too long wears the body down.",
+      caution:"If breath-holding feels uncomfortable or you get dizzy, skip the hold and simply exhale slowly.",
+      src:["nimh-stress", "nccih-relaxation"],
     },
   ],
   goals: [
     {
       id:"goal1", cat:"goals", title:"Healthspan — The Real Goal",
-      science:"Lifespan has increased. But the years lived in health haven't kept pace — too many years spent ill. Extending healthspan is the real goal.",
-      formula:"Lifespan - years with disease/disability = Healthspan",
+      science:"Healthy life expectancy is the expected number of years lived in full health, free of disease and disability. The gap between life expectancy and healthy life expectancy is time spent unwell. Closing that gap is the real goal.",
+      formula:"Life expectancy − years lived in less than full health ≈ Healthy life expectancy (HALE, WHO)",
       visual:"◯",
-      yoga:{name:"Mountain Pose — Standing in Health", breath:"Inhale — 'healthspan' / Exhale — 'starting now'", duration:60, cue:"This posture is an investment in healthspan. The gap closes starting from this moment."},
+      yoga:{name:"Mountain Pose — Standing in Health", breath:"Inhale — 'healthspan' / Exhale — 'starting now'", duration:60, cue:"Even this one posture is time spent caring for your body. The gap can begin to close today."},
       craft:"Draw two bar charts. Lifespan vs. Healthspan — the gap between them.",
+      src:["who-hale", "who-activity"],
     },
     {
       id:"goal2", cat:"goals", title:"The Power of Lifestyle",
-      science:"Genetics loads the gun, but lifestyle pulls the trigger — 80% of diabetes, cardiovascular disease, and cancer can be prevented through lifestyle.",
-      formula:"Genetics 20% + Environment & Lifestyle 80% · Epigenetics",
+      science:"Chronic diseases arise from genetics, physiology, environment and lifestyle together. WHO names tobacco use, unhealthy diet, harmful alcohol use and physical inactivity as key risk factors we can change. You can't change your genes, but your habits are in your hands.",
+      formula:"Modifiable risk factors (WHO): tobacco · diet · alcohol · physical activity",
       visual:"80%",
-      yoga:{name:"Sun Salutation — Daily Axis", breath:"Same time, same breath, every day", duration:90, cue:"Daily repetition changes gene expression. Yoga switches on anti-inflammatory genes."},
-      craft:"Draw genetics (20%) and lifestyle (80%). I hold the trigger.",
+      yoga:{name:"Sun Salutation — Daily Axis", breath:"Same time, same breath, every day", duration:90, cue:"Daily repetition becomes habit. Today's one time is the start."},
+      craft:"Draw two boxes: what you can't change and what you can. The trigger is in your hands.",
+      src:["who-ncd", "who-activity"],
     },
   ],
 };
@@ -482,6 +512,7 @@ export default function BodyReportEN({onBack=()=>{}}) {
   const [answers, setAnswers] = useState({});
   const [scores, setScores] = useState({});
   const [aiReport, setAiReport] = useState("");
+  const [aiSources, setAiSources] = useState([]); // 서버가 검증한 출처 id만 담긴다
   const [aiError, setAiError] = useState("");   // 실패 안내는 보고서와 따로 둔다
   const [aiLoading, setAiLoading] = useState(false);
   const aiBusy = useRef(false);
@@ -532,7 +563,7 @@ export default function BodyReportEN({onBack=()=>{}}) {
     else {
       const sc = calcScores();
       setScores(sc);
-      setAiReport("");
+      setAiReport(""); setAiSources([]);
       setAiError("");
       setRecSessions(buildRecs(sc));
       setScreen("result");
@@ -557,7 +588,7 @@ export default function BodyReportEN({onBack=()=>{}}) {
     const withText = hasText ? window.confirm(AI_CONSENT.text) : false;
     aiBusy.current = true;
     setAiError("");
-    setAiReport("");
+    setAiReport(""); setAiSources([]);
     setAiLoading(true);
     // 실제로 응답한 문항만 빠짐없이 담는다. 미응답 문항은 채우지 않고 보내지 않는다
     const items = [];
@@ -589,8 +620,10 @@ export default function BodyReportEN({onBack=()=>{}}) {
       } else if(d.complete===false) {
         // 길이 제한으로 끊긴 보고서는 미완성임을 위아래에 분명히 표시한다
         setAiReport(AI_INCOMPLETE.top + d.report + AI_INCOMPLETE.bottom);
+        setAiSources(Array.isArray(d.sources) ? d.sources : []);
       } else {
         setAiReport(d.report);
+        setAiSources(Array.isArray(d.sources) ? d.sources : []);
       }
     } catch(e) {
       setAiError(AI_ERROR_MSG.default);
@@ -621,6 +654,8 @@ export default function BodyReportEN({onBack=()=>{}}) {
     border:`1px solid ${T.teal}`,color:T.teal,cursor:"pointer",
     fontSize:"0.88rem",borderRadius:10,marginBottom:8};
   const lbl = {fontSize:"0.6rem",color:T.stone,letterSpacing:"0.2em",marginBottom:8,display:"block"};
+
+  if(screen==="sources") return <SourcesScreen lang="en" onBack={()=>setScreen("home")}/>;
 
   if(screen==="home") return (
     <div style={base}>
@@ -655,6 +690,7 @@ export default function BodyReportEN({onBack=()=>{}}) {
             </div>
           </div>
         ))}
+        <button style={{...outBtn,marginTop:6}} onClick={()=>setScreen("sources")}>📚 Evidence & Sources</button>
         <div style={{textAlign:"center",marginTop:20,fontSize:12,color:T.stone,lineHeight:2}}>
           Like a horoscope reads the moment of your birth,<br/>
           these questions read the state of your body <em>right now</em>.<br/>
@@ -790,6 +826,7 @@ export default function BodyReportEN({onBack=()=>{}}) {
               <div>
                 <div style={{fontSize:13,fontWeight:700,color:T.teal,marginBottom:14}}>✨ AI Body Report</div>
                 <div style={{fontSize:14,lineHeight:2,color:T.white,whiteSpace:"pre-wrap"}}>{aiReport}</div>
+                <AiSources items={aiSources} lang="en"/>
               </div>
             ):(
               <button style={bigBtn(true)} onClick={getAI}>✨ Get My AI Body Report</button>
@@ -802,6 +839,7 @@ export default function BodyReportEN({onBack=()=>{}}) {
           <div style={{fontSize:12,color:T.stone,marginBottom:12}}>
             Ordered by areas needing most care
           </div>
+          <SafetyNote lang="en"/>
           {recSessions.map(s=>{
             const c = CATS.find(x=>x.id===s.cat);
             const isDone = done[s.id];
@@ -816,6 +854,7 @@ export default function BodyReportEN({onBack=()=>{}}) {
                     </div>
                     <div style={{fontSize:14,fontWeight:600,marginBottom:4}}>{s.title}</div>
                     <div style={{fontSize:12,color:T.stone}}>{s.yoga.name}</div>
+                    <div style={{fontSize:11,color:T.teal,marginTop:4}}>📚 sources {(s.src||[]).length}</div>
                   </div>
                   <div style={{fontSize:20,marginLeft:12,flexShrink:0,color:isDone?T.teal:T.stone}}>
                     {isDone?"◯":s.visual}
@@ -873,6 +912,7 @@ export default function BodyReportEN({onBack=()=>{}}) {
                 <div style={{fontSize:"0.86rem",lineHeight:1.9,marginBottom:10,color:T.white}}>{s.science}</div>
                 <div style={{fontFamily:"monospace",fontSize:"0.75rem",color:T.stone,lineHeight:1.6}}>{s.formula}</div>
               </div>
+              <SourceList ids={s.src} lang="en"/>
               <p style={{fontSize:"0.72rem",color:T.stone,fontStyle:"italic",lineHeight:1.8,marginBottom:14}}>
                 Read this aloud three times. The lips remember first.
               </p>
@@ -886,7 +926,9 @@ export default function BodyReportEN({onBack=()=>{}}) {
               <span style={lbl}>TODAY'S PRACTICE</span>
               <div style={{fontSize:"1.1rem",fontWeight:600,marginBottom:5}}>{s.yoga.name}</div>
               <div style={{fontSize:"0.8rem",color:bc,lineHeight:1.8,marginBottom:18}}>{s.yoga.breath}</div>
+              <SafetyNote text={s.caution} lang="en"/>
               <Timer duration={s.yoga.duration} cue={s.yoga.cue} onDone={()=>setYd(true)}/>
+              <SourceList ids={s.src} lang="en"/>
               {yd&&(
                 <button style={{...outBtn,borderColor:bc,color:bc,marginTop:14}}
                   onClick={()=>setLearnStep("craft")}>Body remembered → Create</button>

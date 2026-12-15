@@ -1,0 +1,576 @@
+{
+  "_about": "내 몸 보고서 근거 출처 목록 — 앱 화면(BodyReportKR/EN)과 AI 보고서 서버(api/report.js)가 함께 쓰는 단 하나의 목록. 링크·내용은 2026-12-15에 확인함. 출처를 추가·변경할 때는 note(요지)가 실제 문서 내용과 일치하는지 다시 확인할 것.",
+  "checked": "2026-12-15",
+  "sources": {
+    "nccih-melatonin": {
+      "org": "NIH · NCCIH",
+      "kind": "gov",
+      "title": "Melatonin: What You Need To Know",
+      "url": "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know",
+      "note": {
+        "ko": "멜라토닌은 어둠에 반응해 뇌에서 만들어지는 호르몬으로 24시간 생체리듬과 잠을 돕고, 밤의 빛은 멜라토닌 생성을 막을 수 있다.",
+        "en": "Melatonin is a hormone the brain makes in response to darkness; it helps time circadian rhythms and sleep, and light at night can block its production."
+      }
+    },
+    "cdc-sleep": {
+      "org": "CDC",
+      "kind": "gov",
+      "title": "About Sleep",
+      "url": "https://www.cdc.gov/sleep/about/index.html",
+      "note": {
+        "ko": "성인 권장 수면은 18~60세 7시간 이상, 61~64세 7~9시간, 65세 이상 7~8시간. 같은 시간에 자고 일어나기, 잠자기 30분 전 전자기기 끄기 같은 습관을 권한다.",
+        "en": "Adults 18–60 need 7+ hours of sleep (61–64: 7–9 h; 65+: 7–8 h). Recommended habits include a consistent sleep schedule and turning off devices 30 minutes before bed."
+      }
+    },
+    "xie-2013": {
+      "org": "Science (Xie et al.)",
+      "year": 2013,
+      "kind": "study",
+      "title": "Sleep drives metabolite clearance from the adult brain",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24136970/",
+      "note": {
+        "ko": "생쥐 연구: 잠자는 동안 뇌척수액과 뇌 사이질액의 교환이 늘어 아밀로이드-β 같은 노폐물 제거 속도가 빨라졌다.",
+        "en": "Mouse study: during sleep, exchange between cerebrospinal and interstitial fluid increases, speeding clearance of waste such as β-amyloid."
+      }
+    },
+    "nccih-relaxation": {
+      "org": "NIH · NCCIH",
+      "kind": "gov",
+      "title": "5 Things To Know About Relaxation Techniques for Stress",
+      "url": "https://www.nccih.nih.gov/health/tips/things-to-know-about-relaxation-techniques-for-stress",
+      "note": {
+        "ko": "깊은 호흡 같은 이완 기법은 호흡과 심박을 느리게 하고 혈압을 낮추는 이완 반응을 이끌며 대체로 안전하다. 다만 진료를 대신하거나 미루는 데 쓰면 안 된다.",
+        "en": "Relaxation techniques such as deep breathing evoke a relaxation response (slower breathing and heart rate, lower blood pressure) and are generally safe, but should not replace or delay medical care."
+      }
+    },
+    "zaccaro-2018": {
+      "org": "Front Hum Neurosci (Zaccaro et al.)",
+      "year": 2018,
+      "kind": "review",
+      "title": "How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological Correlates of Slow Breathing",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30245619/",
+      "note": {
+        "ko": "체계적 고찰: 분당 10회 미만의 느린 호흡은 심박변이도(HRV)를 높이고 편안함·이완을 늘리며 불안·각성 증상을 줄이는 것과 관련 있었다.",
+        "en": "Systematic review: slow breathing (<10 breaths/min) was associated with higher heart rate variability, more relaxation and less anxiety and arousal."
+      }
+    },
+    "gerritsen-2018": {
+      "org": "Front Hum Neurosci (Gerritsen & Band)",
+      "year": 2018,
+      "kind": "review",
+      "title": "Breath of Life: The Respiratory Vagal Stimulation Model of Contemplative Activity",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30356789/",
+      "note": {
+        "ko": "이론 고찰: 느린 배 호흡과 긴 날숨이 미주신경(부교감신경)을 자극해 명상·요가의 효과를 설명할 수 있다는 모델을 제안한다(가설 단계).",
+        "en": "Theoretical review proposing that slow abdominal breathing with long exhalations stimulates the vagus nerve, which may explain effects of meditation and yoga (a hypothesis)."
+      }
+    },
+    "ninds-neuron": {
+      "org": "NIH · NINDS",
+      "kind": "gov",
+      "title": "Brain Basics: The Life and Death of a Neuron",
+      "url": "https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-life-and-death-neuron",
+      "note": {
+        "ko": "신경세포는 시냅스라는 작은 틈으로 신경전달물질을 보내 서로 신호를 주고받는다.",
+        "en": "Neurons communicate by sending chemicals called neurotransmitters across a tiny gap called a synapse."
+      }
+    },
+    "bliss-1993": {
+      "org": "Nature (Bliss & Collingridge)",
+      "year": 1993,
+      "kind": "review",
+      "title": "A synaptic model of memory: long-term potentiation in the hippocampus",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8421494/",
+      "note": {
+        "ko": "해마의 장기 강화(LTP)는 시냅스 연결 세기가 오래 강해지는 현상으로, 학습과 기억의 시냅스 모델로 연구된다.",
+        "en": "Long-term potentiation (LTP) in the hippocampus is a lasting increase in synaptic strength and the main experimental model of learning and memory."
+      }
+    },
+    "weitzberg-2002": {
+      "org": "Am J Respir Crit Care Med (Weitzberg & Lundberg)",
+      "year": 2002,
+      "kind": "study",
+      "title": "Humming greatly increases nasal nitric oxide",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12119224/",
+      "note": {
+        "ko": "건강한 성인 10명 연구: 허밍할 때 코 속 일산화질소가 조용한 날숨보다 약 15배 늘었다.",
+        "en": "Study in 10 healthy adults: nasal nitric oxide rose about 15-fold during humming compared with quiet exhalation."
+      }
+    },
+    "sender-2016": {
+      "org": "PLoS Biol (Sender, Fuchs & Milo)",
+      "year": 2016,
+      "kind": "study",
+      "title": "Revised Estimates for the Number of Human and Bacteria Cells in the Body",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27541692/",
+      "note": {
+        "ko": "70kg 성인 기준 몸속 세균은 약 38조 개, 사람 세포는 약 30조 개로 비슷한 수준이다(대부분 대장에 산다).",
+        "en": "A 70 kg reference adult carries about 38 trillion bacteria (mostly in the colon) and about 30 trillion human cells — the same order of magnitude."
+      }
+    },
+    "wastyk-2021": {
+      "org": "Cell (Wastyk et al.)",
+      "year": 2021,
+      "kind": "study",
+      "title": "Gut-microbiota-targeted diets modulate human immune status",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34256014/",
+      "note": {
+        "ko": "건강한 성인 무작위 연구: 발효 음식을 많이 먹은 그룹에서 장내 미생물 다양성이 늘고 염증 지표가 줄었다. 고섬유 식단은 미생물 기능을 바꿨지만 다양성은 짧은 기간에 늘지 않았다.",
+        "en": "Randomized study in healthy adults: a high-fermented-food diet increased microbiome diversity and lowered inflammatory markers; a high-fiber diet changed microbial functions but did not raise diversity in the short term."
+      }
+    },
+    "yano-2015": {
+      "org": "Cell (Yano et al.)",
+      "year": 2015,
+      "kind": "study",
+      "title": "Indigenous bacteria from the gut microbiota regulate host serotonin biosynthesis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25860609/",
+      "note": {
+        "ko": "몸 전체 세로토닌의 90% 이상이 장(장크롬친화세포)에서 만들어지며, 장내 세균이 그 생산을 조절해 장 운동과 혈소판 기능에 영향을 준다(동물 연구 중심).",
+        "en": "More than 90% of the body's serotonin is made in the gut (enterochromaffin cells); gut bacteria regulate this production, affecting gut motility and platelet function (largely animal studies)."
+      }
+    },
+    "schoenfeld-2010": {
+      "org": "J Strength Cond Res (Schoenfeld)",
+      "year": 2010,
+      "kind": "review",
+      "title": "The mechanisms of muscle hypertrophy and their application to resistance training",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20847704/",
+      "note": {
+        "ko": "근력 운동으로 생기는 기계적 긴장, 근육 손상, 대사 스트레스가 위성세포 활성과 단백질 합성을 통해 근육 성장을 이끈다.",
+        "en": "Mechanical tension, muscle damage and metabolic stress from resistance training drive muscle growth through satellite-cell activation and protein synthesis."
+      }
+    },
+    "who-activity": {
+      "org": "WHO",
+      "kind": "gov",
+      "title": "Physical activity — Fact sheet",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+      "note": {
+        "ko": "성인에게 주 150분 이상의 중강도 신체 활동을 권한다. 규칙적인 활동은 전체 사망·심혈관 사망, 고혈압, 2형 당뇨, 일부 암, 낙상 위험을 낮추고 정신 건강과 수면을 돕는다.",
+        "en": "Adults should do at least 150 minutes of moderate-intensity activity a week. Regular activity lowers all-cause and cardiovascular mortality, hypertension, type 2 diabetes, some cancers and falls, and supports mental health and sleep."
+      }
+    },
+    "who-guidelines-2020": {
+      "org": "WHO · Br J Sports Med (Bull et al.)",
+      "year": 2020,
+      "kind": "guideline",
+      "title": "World Health Organization 2020 guidelines on physical activity and sedentary behaviour",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7719906/",
+      "note": {
+        "ko": "성인은 주 150~300분 중강도(또는 75~150분 고강도) 유산소 활동과 주 2일 이상 근력 운동을 권한다. 65세 이상은 균형·근력 운동을 더한다. 조금이라도 움직이는 것이 안 하는 것보다 낫다.",
+        "en": "Adults: 150–300 min of moderate (or 75–150 min of vigorous) aerobic activity per week plus muscle strengthening on 2+ days; older adults should add balance and strength training. Some activity is better than none."
+      }
+    },
+    "cdc-intensity": {
+      "org": "CDC",
+      "kind": "gov",
+      "title": "How to Measure Physical Activity Intensity",
+      "url": "https://www.cdc.gov/physical-activity-basics/measuring/index.html",
+      "note": {
+        "ko": "말하기 테스트: 중강도 활동 중에는 말은 할 수 있지만 노래는 어렵고, 고강도에서는 몇 마디 이상 말하기 어렵다.",
+        "en": "Talk test: during moderate-intensity activity you can talk but not sing; during vigorous activity you can't say more than a few words without pausing."
+      }
+    },
+    "cleveland-fascia": {
+      "org": "Cleveland Clinic",
+      "kind": "clinical",
+      "title": "Fascia: What It Is, Anatomy & Function",
+      "url": "https://my.clevelandclinic.org/health/body/23251-fascia",
+      "note": {
+        "ko": "근막은 주로 콜라겐으로 된 결합조직으로 근육·힘줄·뼈·장기 등 몸의 모든 구조를 감싸고 지지하며, 온몸에 이어진 그물 같은 층을 이룬다.",
+        "en": "Fascia is connective tissue, mostly collagen, that surrounds and supports every structure in the body and forms a continuous body-wide network."
+      }
+    },
+    "nccih-meditation": {
+      "org": "NIH · NCCIH",
+      "kind": "gov",
+      "title": "Meditation and Mindfulness: Effectiveness and Safety",
+      "url": "https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety",
+      "note": {
+        "ko": "명상·마음챙김은 불안·우울·통증·수면 문제 등에 도움이 될 수 있다는 연구가 있고 대체로 위험이 적지만, 일부에서 불편한 경험이 보고되기도 한다.",
+        "en": "Meditation and mindfulness may help with anxiety, depression, pain and sleep problems and are generally low-risk, though some people report unpleasant experiences."
+      }
+    },
+    "furman-2019": {
+      "org": "Nat Med (Furman et al.)",
+      "year": 2019,
+      "kind": "review",
+      "title": "Chronic inflammation in the etiology of disease across the life span",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31806905/",
+      "note": {
+        "ko": "사회·환경·생활 습관 요인은 전신의 만성 염증을 일으킬 수 있고, 만성 염증은 심혈관 질환·암·당뇨·만성 콩팥병 등 주요 만성 질환과 관련된다. 신체 활동 부족, 수면 부족, 식사 등이 요인으로 논의된다.",
+        "en": "Social, environmental and lifestyle factors can promote systemic chronic inflammation, which is linked to cardiovascular disease, cancer, diabetes, chronic kidney disease and more; inactivity, poor sleep and diet are among the factors discussed."
+      }
+    },
+    "morton-2018": {
+      "org": "Br J Sports Med (Morton et al.)",
+      "year": 2018,
+      "kind": "review",
+      "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28698222/",
+      "note": {
+        "ko": "49개 연구 메타분석: 근력 운동을 하는 건강한 성인에서 단백질 보충은 근육량·근력 증가를 조금 늘렸고, 하루 약 1.6g/kg을 넘으면 추가 효과가 없었다.",
+        "en": "Meta-analysis of 49 trials: in healthy adults doing resistance training, protein supplementation modestly increased muscle and strength gains, with no further benefit above ~1.6 g/kg/day."
+      }
+    },
+    "bauer-2013": {
+      "org": "J Am Med Dir Assoc (PROT-AGE Study Group)",
+      "year": 2013,
+      "kind": "guideline",
+      "title": "Evidence-based recommendations for optimal dietary protein intake in older people",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23867520/",
+      "note": {
+        "ko": "65세 이상은 근육과 기능 유지를 위해 하루 체중 1kg당 최소 1.0~1.2g의 단백질을 권한다(심한 신장 질환이 있으면 예외).",
+        "en": "For people over 65, an average daily protein intake of at least 1.0–1.2 g/kg body weight is recommended to maintain muscle and function (with exceptions for severe kidney disease)."
+      }
+    },
+    "schoenfeld-2013": {
+      "org": "J Int Soc Sports Nutr (Schoenfeld et al.)",
+      "year": 2013,
+      "kind": "review",
+      "title": "The effect of protein timing on muscle strength and hypertrophy: a meta-analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24299050/",
+      "note": {
+        "ko": "메타분석: 운동 직후에 단백질을 먹는 시간 자체보다 하루 전체 단백질 섭취량이 근육 증가에 더 중요했다.",
+        "en": "Meta-analysis: total daily protein intake, rather than timing around the workout, was the main factor for muscle gains."
+      }
+    },
+    "cdc-diabetes-testing": {
+      "org": "CDC",
+      "kind": "gov",
+      "title": "Testing for Diabetes",
+      "url": "https://www.cdc.gov/diabetes/diabetes-testing/index.html",
+      "note": {
+        "ko": "정상 기준: 공복 혈당 99mg/dL 이하, 당화혈색소(A1C) 5.7% 미만, 포도당부하 2시간 140mg/dL 이하. 당뇨는 혈액 검사로만 확인할 수 있다.",
+        "en": "Normal ranges: fasting blood sugar ≤99 mg/dL, A1C below 5.7%, 2-hour glucose tolerance ≤140 mg/dL. Diabetes can only be confirmed with a blood test."
+      }
+    },
+    "buffey-2022": {
+      "org": "Sports Med (Buffey et al.)",
+      "year": 2022,
+      "kind": "review",
+      "title": "The Acute Effects of Interrupting Prolonged Sitting Time in Adults with Standing and Light-Intensity Walking on Biomarkers of Cardiometabolic Health in Adults: A Systematic Review and Meta-analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35147898/",
+      "note": {
+        "ko": "메타분석: 오래 앉아 있는 대신 가볍게 걷기를 끼워 넣으면 식후 혈당과 인슐린 상승이 계속 앉아 있을 때보다 줄었다.",
+        "en": "Meta-analysis: breaking up prolonged sitting with light walking lowered post-meal glucose and insulin compared with continued sitting."
+      }
+    },
+    "nhlbi-heartbeat": {
+      "org": "NIH · NHLBI",
+      "kind": "gov",
+      "title": "How the Heart Works — How the Heart Beats",
+      "url": "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+      "note": {
+        "ko": "심장박동 신호는 우심방의 동방결절에서 시작해 심방을 먼저 수축시키고, 방실결절을 거쳐 심실이 뒤따라 수축한다. 안정 시 심박수 60~100회가 정상이다.",
+        "en": "The heartbeat signal starts in the sinoatrial node, contracts the atria first, then passes through the AV node so the ventricles contract; a resting rate of 60–100 bpm is normal."
+      }
+    },
+    "nhlbi-atherosclerosis": {
+      "org": "NIH · NHLBI",
+      "kind": "gov",
+      "title": "Atherosclerosis — What Is Atherosclerosis?",
+      "url": "https://www.nhlbi.nih.gov/health/atherosclerosis",
+      "note": {
+        "ko": "죽상동맥경화는 콜레스테롤·지방·혈액세포 등이 동맥 벽에 플라크로 쌓여 혈관이 좁아지는 병으로, 천천히 진행되며 심근경색·뇌졸중의 원인이 될 수 있다.",
+        "en": "Atherosclerosis develops slowly as cholesterol, fat, blood cells and other substances form plaque in artery walls, narrowing them; it can lead to heart attack and stroke."
+      }
+    },
+    "nimh-stress": {
+      "org": "NIH · NIMH",
+      "kind": "gov",
+      "title": "I'm So Stressed Out! Fact Sheet",
+      "url": "https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet",
+      "note": {
+        "ko": "오래 지속되는 스트레스·불안은 수면과 면역·소화·심혈관계에 영향을 줄 수 있다. 운동, 규칙적인 식사와 수면, 깊은 호흡 같은 이완 연습을 대처법으로 권하고, 일상에 지장이 크면 전문가 도움을 권한다.",
+        "en": "Long-lasting stress or anxiety can affect sleep and the immune, digestive and cardiovascular systems. Coping tips include exercise, regular meals and sleep, and relaxation such as deep breathing; seek professional help if it interferes with daily life."
+      }
+    },
+    "who-hale": {
+      "org": "WHO · Global Health Observatory",
+      "kind": "gov",
+      "title": "Healthy life expectancy (HALE) at birth",
+      "url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/gho-ghe-hale-healthy-life-expectancy-at-birth",
+      "note": {
+        "ko": "건강수명(HALE)은 질병이나 장애 없이 '온전히 건강하게' 살 것으로 기대되는 평균 햇수다.",
+        "en": "Healthy life expectancy (HALE) is the average number of years a person can expect to live in full health."
+      }
+    },
+    "who-ncd": {
+      "org": "WHO",
+      "kind": "gov",
+      "title": "Noncommunicable diseases — Fact sheet",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/noncommunicable-diseases",
+      "note": {
+        "ko": "만성 질환은 유전·생리·환경·행동 요인이 함께 만든다. 흡연, 건강하지 않은 식사, 해로운 음주, 신체 활동 부족이 바꿀 수 있는 주요 위험 요인이다.",
+        "en": "Noncommunicable diseases result from genetic, physiological, environmental and behavioural factors; tobacco use, unhealthy diet, harmful alcohol use and physical inactivity are key modifiable risk factors."
+      }
+    },
+    "nccih-yoga": {
+      "org": "NIH · NCCIH",
+      "kind": "gov",
+      "title": "Yoga: Effectiveness and Safety",
+      "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety",
+      "note": {
+        "ko": "요가는 스트레스 관리, 허리 통증 등에 도움이 될 수 있다는 연구가 있고 대체로 안전하지만, 부상 위험이 있어 나이·건강 상태에 맞게 천천히 해야 한다. 노인은 특히 주의가 필요하다.",
+        "en": "Yoga may help with stress management and low-back pain and is generally safe, but injuries can occur; practice gently and adapt to your age and health — older adults should take extra care."
+      }
+    }
+  },
+  "sessions": {
+    "sleep1": [
+      "nccih-melatonin",
+      "cdc-sleep",
+      "nccih-yoga"
+    ],
+    "sleep2": [
+      "xie-2013",
+      "cdc-sleep",
+      "nccih-relaxation"
+    ],
+    "breath1": [
+      "nccih-relaxation",
+      "gerritsen-2018"
+    ],
+    "breath2": [
+      "zaccaro-2018",
+      "nccih-relaxation"
+    ],
+    "brain1": [
+      "ninds-neuron",
+      "weitzberg-2002"
+    ],
+    "brain2": [
+      "bliss-1993",
+      "ninds-neuron"
+    ],
+    "gut1": [
+      "sender-2016",
+      "wastyk-2021"
+    ],
+    "gut2": [
+      "yano-2015",
+      "nccih-relaxation"
+    ],
+    "move1": [
+      "schoenfeld-2010",
+      "who-guidelines-2020",
+      "nccih-yoga"
+    ],
+    "move2": [
+      "who-activity",
+      "who-guidelines-2020",
+      "cdc-intensity"
+    ],
+    "pain1": [
+      "cleveland-fascia",
+      "nccih-meditation"
+    ],
+    "pain2": [
+      "furman-2019",
+      "nccih-relaxation"
+    ],
+    "food1": [
+      "bauer-2013",
+      "morton-2018",
+      "schoenfeld-2013"
+    ],
+    "food2": [
+      "cdc-diabetes-testing",
+      "buffey-2022"
+    ],
+    "heart1": [
+      "nhlbi-heartbeat"
+    ],
+    "heart2": [
+      "nhlbi-atherosclerosis",
+      "who-activity",
+      "cdc-intensity"
+    ],
+    "life1": [
+      "gerritsen-2018",
+      "zaccaro-2018"
+    ],
+    "life2": [
+      "nimh-stress",
+      "nccih-relaxation"
+    ],
+    "goal1": [
+      "who-hale",
+      "who-activity"
+    ],
+    "goal2": [
+      "who-ncd",
+      "who-activity"
+    ]
+  },
+  "practices": {
+    "sleep-schedule": {
+      "cats": [
+        "sleep"
+      ],
+      "sources": [
+        "cdc-sleep"
+      ],
+      "ko": "매일 같은 시간에 자고 일어나고, 잠자기 30분 전에는 화면을 끄기 (성인 7시간 이상 수면 권장)",
+      "en": "Keep the same sleep and wake times every day and switch off screens 30 minutes before bed (adults: 7+ hours of sleep)"
+    },
+    "sleep-dark": {
+      "cats": [
+        "sleep"
+      ],
+      "sources": [
+        "nccih-melatonin"
+      ],
+      "ko": "밤에는 조명을 낮추고 침실을 어둡게 하기 (밤의 빛은 멜라토닌 생성을 막을 수 있음)",
+      "en": "Dim the lights in the evening and keep the bedroom dark (light at night can block melatonin)"
+    },
+    "slow-breathing": {
+      "cats": [
+        "breath",
+        "lifestyle",
+        "pain"
+      ],
+      "sources": [
+        "zaccaro-2018",
+        "nccih-relaxation"
+      ],
+      "ko": "하루 몇 분, 편안하게 천천히 숨쉬기 (예: 5초 들숨·5초 날숨) — 어지러우면 바로 평소 호흡으로",
+      "en": "Spend a few minutes a day breathing slowly and comfortably (e.g., 5 s in, 5 s out); return to normal breathing if dizzy"
+    },
+    "moderate-activity": {
+      "cats": [
+        "movement",
+        "cardiovascular",
+        "goals",
+        "nutrition"
+      ],
+      "sources": [
+        "who-activity",
+        "cdc-intensity"
+      ],
+      "ko": "말은 되지만 노래는 어려운 중강도로 걷기 등 유산소 활동을 해서 주 150분을 향해 조금씩 늘리기",
+      "en": "Build toward 150 minutes a week of moderate activity such as brisk walking, at a pace where you can talk but not sing"
+    },
+    "strength-training": {
+      "cats": [
+        "movement",
+        "nutrition",
+        "goals"
+      ],
+      "sources": [
+        "who-guidelines-2020"
+      ],
+      "ko": "주 2일 이상 큰 근육을 쓰는 근력 운동하기 (65세 이상은 균형 운동도 함께)",
+      "en": "Do muscle-strengthening activities for major muscle groups on 2 or more days a week (older adults: add balance training)"
+    },
+    "walk-after-meals": {
+      "cats": [
+        "nutrition",
+        "gut",
+        "cardiovascular"
+      ],
+      "sources": [
+        "buffey-2022"
+      ],
+      "ko": "식사 뒤 오래 앉아 있지 말고 몇 분이라도 가볍게 걷기",
+      "en": "After meals, avoid long sitting and take a light walk, even for a few minutes"
+    },
+    "protein-daily": {
+      "cats": [
+        "nutrition",
+        "movement"
+      ],
+      "sources": [
+        "bauer-2013",
+        "schoenfeld-2013"
+      ],
+      "ko": "끼니마다 단백질 식품(콩·두부·달걀·생선 등)을 고르게 먹기 — 신장 질환이 있으면 먼저 의료진과 상의",
+      "en": "Include a protein food (beans, tofu, eggs, fish, etc.) at each meal — if you have kidney disease, check with your clinician first"
+    },
+    "fermented-foods": {
+      "cats": [
+        "gut",
+        "nutrition"
+      ],
+      "sources": [
+        "wastyk-2021"
+      ],
+      "ko": "요구르트·김치 같은 발효 음식을 식단에 조금씩 더하기",
+      "en": "Gradually add fermented foods such as yogurt or kimchi to your meals"
+    },
+    "mindfulness": {
+      "cats": [
+        "brain",
+        "lifestyle",
+        "pain"
+      ],
+      "sources": [
+        "nccih-meditation"
+      ],
+      "ko": "하루 5~10분 바디 스캔이나 마음챙김 명상으로 몸의 감각 살피기",
+      "en": "Spend 5–10 minutes a day on a body scan or mindfulness meditation"
+    },
+    "stress-coping": {
+      "cats": [
+        "lifestyle",
+        "brain",
+        "sleep"
+      ],
+      "sources": [
+        "nimh-stress"
+      ],
+      "ko": "스트레스가 쌓일 때 운동·규칙적인 식사와 잠·깊은 호흡으로 돌보고, 일상에 지장이 크면 전문가와 상담하기",
+      "en": "When stress builds up, look after yourself with exercise, regular meals and sleep, and deep breathing — and talk to a professional if it disrupts daily life"
+    },
+    "gentle-yoga": {
+      "cats": [
+        "pain",
+        "movement",
+        "breath"
+      ],
+      "sources": [
+        "nccih-yoga"
+      ],
+      "ko": "통증 없이 할 수 있는 범위에서 부드러운 요가·스트레칭하기",
+      "en": "Practice gentle yoga or stretching within a pain-free range"
+    },
+    "health-checkup": {
+      "cats": [
+        "nutrition",
+        "cardiovascular",
+        "goals"
+      ],
+      "sources": [
+        "cdc-diabetes-testing"
+      ],
+      "ko": "혈당(공복 혈당·당화혈색소)과 혈압 수치를 정기 검진에서 확인하기",
+      "en": "Check your blood sugar (fasting glucose, A1C) and blood pressure at regular check-ups"
+    },
+    "limit-risks": {
+      "cats": [
+        "goals",
+        "cardiovascular",
+        "lifestyle"
+      ],
+      "sources": [
+        "who-ncd"
+      ],
+      "ko": "담배를 피하고 술을 줄이기 — 대표적인 바꿀 수 있는 위험 요인",
+      "en": "Avoid tobacco and cut down on alcohol — key modifiable risk factors"
+    }
+  },
+  "fallbackPractice": {
+    "sleep": "sleep-schedule",
+    "breath": "slow-breathing",
+    "brain": "mindfulness",
+    "gut": "fermented-foods",
+    "movement": "moderate-activity",
+    "pain": "gentle-yoga",
+    "nutrition": "protein-daily",
+    "cardiovascular": "moderate-activity",
+    "lifestyle": "stress-coping",
+    "goals": "limit-risks"
+  }
+}

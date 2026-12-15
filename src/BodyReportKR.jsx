@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { SourceList, SafetyNote, AiSources, SourcesScreen } from "./HealthSources";
 
 const T = {
   navy:"#1A2744", dk:"#111B33", lt:"#243260",
@@ -9,182 +10,211 @@ const T = {
 const SESSIONS = {
   sleep: [
     {
-      id:"sleep1", cat:"수면", title:"멜라토닌 — 어둠의 호르몬",
-      science:"빛이 사라지면 송과선에서 멜라토닌이 나와요. 잠은 의지의 문제가 아니라 분자의 문제예요. 어둠이 깊을수록 멜라토닌은 더 많이 흘러요. 밤을 믿어 보세요.",
-      formula:"세로토닌 → 멜라토닌(C₁₃H₁₆N₂O₂) · 송과선 · 빛에 민감",
+      id:"sleep1", cat:"\uc218\uba74", title:"멜라토닌 — 어둠의 호르몬",
+      science:"어두워지면 뇌(송과선)에서 멜라토닌이 만들어져요. 멜라토닌은 몸의 24시간 시계를 맞추고 잠을 도와요. 밤에 밝은 빛을 쬐면 멜라토닌이 잘 만들어지지 않아요. 밤을 어둡게 지켜 주세요.",
+      formula:"세로토닌 → 멜라토닌(C₁₃H₁₆N₂O₂) · 송과선 · 어둠에 반응, 밤의 빛에 억제",
       visual:"🌑",
-      yoga:{name:"다리 벽에 올리기 + 송장 자세(사바아사나)", breath:"4박자 들숨 / 8박자 날숨", duration:90, cue:"눈을 감으세요. 어둠 속에서 멜라토닌이 흐르기 시작해요."},
+      yoga:{name:"다리 벽에 올리기 + 송장 자세(사바아사나)", breath:"4박자 들숨 / 8박자 날숨", duration:90, cue:"눈을 감으세요. 어둠은 멜라토닌이 나오기 좋은 조건이에요."},
       craft:"초승달을 그려 보세요. 차오르고 기우는 모양 — 멜라토닌의 리듬이에요.",
+      caution:"녹내장·고혈압이 있거나 임신 중이면 다리 올리기 자세는 의료진과 먼저 상의하세요.",
+      src:["nccih-melatonin", "cdc-sleep", "nccih-yoga"],
     },
     {
-      id:"sleep2", cat:"수면", title:"글림프 시스템 — 뇌를 씻는 시간",
-      science:"잠든 동안 뇌척수액이 뇌 사이사이를 흐르며 아밀로이드 찌꺼기를 씻어 내요. 잠이 부족하면 알츠하이머 위험이 높아져요. 잠은 뇌를 씻는 시간이에요.",
-      formula:"비렘수면 3단계 · 글림프 흐름 · 아밀로이드-β 제거 · 7~9시간",
+      id:"sleep2", cat:"\uc218\uba74", title:"글림프 시스템 — 뇌를 씻는 시간",
+      science:"잠든 동안 뇌척수액이 뇌 조직 사이를 흐르며 노폐물을 씻어 내는 모습이 생쥐 연구에서 관찰됐어요. 잠잘 때 아밀로이드-β 같은 찌꺼기가 더 빨리 치워졌어요. 사람에서는 연구가 이어지고 있고, 어른에게는 하루 7시간 이상의 잠이 권장돼요.",
+      formula:"비렘수면 · 글림프 흐름 · 아밀로이드-β 제거(생쥐 연구) · 성인 7시간 이상(나이에 따라 7~9시간)",
       visual:"💤",
-      yoga:{name:"요가 니드라 — 잠 준비", breath:"완전히 자연스러운 호흡", duration:120, cue:"몸의 각 부분을 하나씩 내려놓으세요. 뇌가 밤의 청소를 시작해요."},
+      yoga:{name:"요가 니드라 — 잠 준비", breath:"완전히 자연스러운 호흡", duration:120, cue:"몸의 각 부분을 하나씩 내려놓으세요. 편안한 잠으로 가는 준비예요."},
       craft:"뇌 사이를 흐르는 강물을 그려 보세요. 글림프 — 밤의 청소부예요.",
+      src:["xie-2013", "cdc-sleep", "nccih-relaxation"],
     },
   ],
   breath: [
     {
-      id:"breath1", cat:"호흡", title:"횡격막 — 숨의 엔진",
-      science:"숨쉬기는 근육이 하는 일이에요. 횡격막이 내려가면 공기가 들어오고, 올라가면 공기가 나가요. 가장 지치지 않는 근육, 가장 성실한 불꽃이에요.",
+      id:"breath1", cat:"\ud638\ud761", title:"횡격막 — 숨의 엔진",
+      science:"숨쉬기는 근육이 하는 일이에요. 횡격막이 내려가면 공기가 들어오고, 올라가면 공기가 나가요. 배로 천천히 숨쉬는 깊은 호흡은 호흡과 심박을 느리게 하는 이완 반응을 이끌 수 있어요.",
       formula:"돔 모양 근육 · 수축 → 평평해짐 → 흉강↑ · 이완 → 돔 모양 → 흉강↓",
       visual:"⌒",
       yoga:{name:"횡격막 호흡(복식 호흡)", breath:"들숨 — 배가 부풀어요 / 날숨 — 배가 들어가요", duration:90, cue:"두 손을 배 위에 얹으세요. 횡격막이 내려가면 배가 부풀어요."},
       craft:"오르내리는 돔을 그려 보세요. 횡격막의 춤이에요.",
+      src:["nccih-relaxation", "gerritsen-2018"],
     },
     {
-      id:"breath2", cat:"호흡", title:"느린 호흡 — 0.1Hz의 치유",
-      science:"1분에 다섯 번 숨쉬기. 5초 들이쉬고 5초 내쉬어요. 이 리듬에서 심장과 호흡과 혈압이 함께 울려, 온몸이 하나의 물결이 돼요.",
-      formula:"분당 5~6회 호흡(0.1Hz) · 심박변이도(HRV) 최대 · 미주신경 활성",
+      id:"breath2", cat:"\ud638\ud761", title:"느린 호흡 — 0.1Hz의 치유",
+      science:"1분에 열 번보다 느리게 숨쉬면 심박변이도(HRV)가 커지고 마음이 편안해진다는 연구들이 있어요. 5초 들이쉬고 5초 내쉬면 1분에 여섯 번이에요. 몸 전체가 하나의 느린 물결이 돼요.",
+      formula:"느린 호흡(분당 10회 미만, 예: 6회) · 심박변이도(HRV)↑ · 이완 반응",
       visual:"≋",
-      yoga:{name:"사마 브리티(같은 길이 호흡)", breath:"5초 들숨 / 5초 날숨 · 1분에 6번", duration:120, cue:"심장이 숨을 따라 느려져요. 온몸이 하나의 물결이 돼요."},
+      yoga:{name:"사마 브리티(같은 길이 호흡)", breath:"5초 들숨 / 5초 날숨 · 1분에 6번", duration:120, cue:"숨을 따라 몸이 차분해지는 걸 느껴 보세요. 어지러우면 평소 호흡으로 돌아오세요."},
       craft:"느리고 커다란 물결 하나를 그려 보세요. 공명 호흡의 리듬이에요.",
+      caution:"어지럽거나 숨이 답답하면 바로 평소 호흡으로 돌아오세요.",
+      src:["zaccaro-2018", "nccih-relaxation"],
     },
   ],
   brain: [
     {
-      id:"brain1", cat:"브레인", title:"시냅스 — 신경세포의 대화",
+      id:"brain1", cat:"\ube0c\ub808\uc778", title:"시냅스 — 신경세포의 대화",
       science:"신경세포는 서로 직접 닿지 않아요. 시냅스 틈으로 신경전달물질을 내보내요. 이 화학적 대화가 생각과 감정과 기억을 만들어요.",
-      formula:"활동전위 → 칼슘 이온(Ca²⁺) 유입 → 소포 방출 → 신경전달물질 → 흥분성/억제성 신호(EPSP/IPSP)",
+      formula:"활동전위 → 칼슘 이온(Ca²⁺) 유입 → 소포 방출 → 신경전달물질 → 흥분성/억제성 신호 · 허밍: 코 속 일산화질소↑(연구)",
       visual:"—·—",
-      yoga:{name:"브라마리(벌 소리 호흡)", breath:"들숨 / 날숨에 '음—' 하고 허밍", duration:60, cue:"머리뼈 안에서 떨림이 울려요. 신경세포들이 대화하고 있어요."},
+      yoga:{name:"브라마리(벌 소리 호흡)", breath:"들숨 / 날숨에 '음—' 하고 허밍", duration:60, cue:"머리 안에서 울리는 떨림에 주의를 모아 보세요. 소리와 함께 마음이 한곳에 모여요."},
       craft:"시냅스 앞뒤의 두 신경세포와 그 사이 틈을 그려 보세요. 연결의 언어예요.",
+      src:["ninds-neuron", "weitzberg-2002"],
     },
     {
-      id:"brain2", cat:"브레인", title:"신경가소성 — 뇌는 변해요",
-      science:"배운다는 건 시냅스가 튼튼해진다는 뜻이에요. 되풀이할수록 연결은 굵어져요. 바로 지금 이 수련이 뇌를 실제로 바꾸고 있어요.",
-      formula:"장기 강화(LTP) · 헵의 법칙 · 해마 → 대뇌피질로 기억 굳히기",
+      id:"brain2", cat:"\ube0c\ub808\uc778", title:"신경가소성 — 뇌는 변해요",
+      science:"배우고 되풀이하면 신경세포 사이의 연결(시냅스)이 오래 강해질 수 있어요. 이것을 장기 강화(LTP)라고 하고, 학습과 기억의 바탕으로 연구돼요. 낯선 동작을 익히는 시간도 뇌에게는 배움의 시간이에요.",
+      formula:"장기 강화(LTP) · 헵의 법칙 · 해마 — 학습과 기억의 시냅스 모델",
       visual:"∞",
-      yoga:{name:"새로운 자세 하나 해 보기", breath:"들숨 — '신경' / 날숨 — '가소성'", duration:60, cue:"어색하고 낯선 이 느낌 — 지금 새 시냅스가 생기고 있어요."},
+      yoga:{name:"새로운 자세 하나 해 보기", breath:"들숨 — '신경' / 날숨 — '가소성'", duration:60, cue:"어색하고 낯선 이 느낌 — 새로운 것을 배울 때의 느낌이에요. 무리하지 말고 천천히."},
       craft:"∞를 한 획으로 그려 보세요. 끝없이 변하는 뇌의 힘이에요.",
+      src:["bliss-1993", "ninds-neuron"],
     },
   ],
   gut: [
     {
-      id:"gut1", cat:"장건강", title:"장내 미생물 — 두 번째 면역계",
-      science:"장에는 100조 마리의 미생물이 살아요. 다양할수록 건강해요. 발효 음식과 식이섬유가 이들의 먹이예요. 건강한 장이 건강한 뇌를 만들어요.",
-      formula:"미생물 100조 · 짧은사슬지방산(SCFA) · 장-뇌 축",
+      id:"gut1", cat:"\uc7a5\uac74\uac15", title:"장내 미생물 — 몸속의 작은 생태계",
+      science:"장에는 약 38조 개의 세균이 살아요. 우리 몸 세포 수와 비슷한 숫자예요. 발효 음식을 꾸준히 먹은 사람들에게서 장내 미생물이 더 다양해지고 염증 지표가 줄었다는 연구가 있어요.",
+      formula:"세균 약 38조 개(70kg 성인 추정) · 대부분 대장에 살아요 · 발효 음식 → 다양성↑(연구)",
       visual:"🦠",
-      yoga:{name:"아파나아사나(무릎 가슴으로 당기기)", breath:"들숨 / 날숨 — 무릎을 가슴으로 당겨요", duration:60, cue:"배가 눌리며 장이 자극돼요. 꿈틀운동(연동운동)이 살아나요."},
-      craft:"장 속을 가득 채운 여러 모양의 미생물을 그려 보세요. 다양함이 곧 건강이에요.",
+      yoga:{name:"아파나아사나(무릎 가슴으로 당기기)", breath:"들숨 / 날숨 — 무릎을 가슴으로 당겨요", duration:60, cue:"무릎을 가슴 쪽으로 부드럽게 당기세요. 배가 편안하게 눌리는 느낌을 느껴 보세요."},
+      craft:"장 속을 가득 채운 여러 모양의 미생물을 그려 보세요. 다양함이 살아 있는 숲이에요.",
+      src:["sender-2016", "wastyk-2021"],
     },
     {
-      id:"gut2", cat:"장건강", title:"세로토닌 — 장에서 태어나요",
-      science:"세로토닌의 90%는 뇌가 아니라 장에서 만들어져요. 평온은 몸의 한가운데에서 올라와요. 장 건강이 곧 마음 건강이에요.",
-      formula:"트립토판 → 5-HTP → 세로토닌(C₁₀H₁₂N₂O) · 장크롬친화세포",
+      id:"gut2", cat:"\uc7a5\uac74\uac15", title:"세로토닌 — 장에서 태어나요",
+      science:"몸 전체 세로토닌의 90% 이상은 뇌가 아니라 장에서 만들어져요. 장의 세로토닌은 장의 움직임과 혈소판 기능을 돕고, 장내 세균이 그 생산에 관여해요. 장과 마음의 연결(장-뇌 축)은 지금 활발히 연구되고 있어요.",
+      formula:"트립토판 → 5-HTP → 세로토닌(C₁₀H₁₂N₂O) · 장크롬친화세포 · 장내 세균이 생산 조절",
       visual:"≈",
-      yoga:{name:"편한 앉은 자세(수카아사나) + 배 호흡", breath:"들숨 — 배가 부풀어요 / 날숨 — 배가 들어가요", duration:90, cue:"배 깊은 곳을 느껴 보세요. 장이 지금 세로토닌을 만들고 있어요."},
-      craft:"물결 같은 곡선을 그려 보세요. 꿈틀운동의 리듬 — 세로토닌의 춤이에요.",
+      yoga:{name:"편한 앉은 자세(수카아사나) + 배 호흡", breath:"들숨 — 배가 부풀어요 / 날숨 — 배가 들어가요", duration:90, cue:"배 깊은 곳을 느껴 보세요. 천천히, 편안하게 숨이 오가요."},
+      craft:"물결 같은 곡선을 그려 보세요. 장이 움직이는 리듬이에요.",
+      src:["yano-2015", "nccih-relaxation"],
     },
   ],
   movement: [
     {
-      id:"move1", cat:"운동", title:"근비대 — 근육이 자라는 법",
-      science:"운동은 근섬유에 작은 상처를 내요. 그 상처가 아물면서 근육은 더 굵어져요. 부서짐이 자람의 조건이에요. 몸의 역설이에요.",
-      formula:"저항 운동 → 미세 손상 → 위성세포 활성 → 단백질 합성↑",
+      id:"move1", cat:"\uc6b4\ub3d9", title:"근비대 — 근육이 자라는 법",
+      science:"근력 운동은 근육에 기계적 긴장과 작은 손상을 줘요. 몸이 회복하면서 위성세포가 깨어나고 단백질 합성이 늘어 근육이 굵어질 수 있어요. 부서짐이 자람의 조건이에요.",
+      formula:"근력 운동 → 기계적 긴장·미세 손상·대사 스트레스 → 위성세포 활성 → 단백질 합성↑ · 근력 운동 주 2일 이상(WHO)",
       visual:"↑M",
-      yoga:{name:"전사 자세 2 — 2분 버티기", breath:"들숨 — '부서짐' / 날숨 — '다시 짓기'", duration:90, cue:"허벅지가 타오르지요. 미세 손상이 일어나는 중이에요. 내일 이 자리는 더 강해져요."},
+      yoga:{name:"전사 자세 2 — 편안하게 버티기", breath:"들숨 — '부서짐' / 날숨 — '다시 짓기'", duration:90, cue:"허벅지가 뜨거워져요. 근육이 일하는 느낌이에요. 날카로운 통증이 있으면 바로 멈추세요."},
       craft:"금 간 선과 그것을 메우는 더 굵은 선을 그려 보세요. 부서짐과 다시 짓기예요.",
+      caution:"관절에 날카로운 통증이 있으면 즉시 멈추세요. 무릎은 발끝보다 앞으로 나가지 않게 하세요.",
+      src:["schoenfeld-2010", "who-guidelines-2020", "nccih-yoga"],
     },
     {
-      id:"move2", cat:"운동", title:"존 2 — 미토콘드리아 훈련",
-      science:"대화할 수 있을 정도의 강도에서 미토콘드리아가 가장 효율적으로 단련돼요. 일주일에 150분이면 건강수명이 5~7년 늘어나요.",
-      formula:"최대 심박수의 60~70% · 젖산 2mmol/L 미만 · 미토콘드리아 밀도↑ · 지방 연소↑",
+      id:"move2", cat:"\uc6b4\ub3d9", title:"존 2 — 대화할 수 있는 운동",
+      science:"말은 할 수 있지만 노래는 어려운 정도가 중강도예요(말하기 테스트). WHO는 어른에게 일주일에 150~300분의 중강도 유산소 활동을 권해요. 꾸준한 신체 활동은 사망과 심혈관 질환, 2형 당뇨 위험을 낮춰요.",
+      formula:"중강도 = 말은 되고 노래는 어려움 · 주 150~300분(WHO) · 조금이라도 움직이는 것이 안 하는 것보다 나아요",
       visual:"Z2",
-      yoga:{name:"태양 경배 — 존 2 속도", breath:"코호흡 유지 · 대화할 수 있는 속도", duration:90, cue:"땀은 나지만 말할 수 있어요. 지방이 타고, 미토콘드리아가 자라고 있어요."},
-      craft:"심박수 구간 그래프를 그려 보세요. 존 2 — 지방을 태우기 가장 좋은 구간이에요.",
+      yoga:{name:"태양 경배 — 존 2 속도", breath:"코로 편하게 · 대화할 수 있는 속도", duration:90, cue:"땀은 나지만 말할 수 있어요. 숨이 너무 차면 속도를 늦추세요."},
+      craft:"말하기 테스트를 그려 보세요. 말은 되고 노래는 어려운 구간 — 존 2예요.",
+      caution:"가슴 통증, 심한 숨참, 어지럼이 있으면 즉시 멈추고 의료진과 상담하세요.",
+      src:["who-activity", "who-guidelines-2020", "cdc-intensity"],
     },
   ],
   pain: [
     {
-      id:"pain1", cat:"통증", title:"근막 — 몸의 거미줄",
-      science:"근막은 온몸을 잇는 그물이에요. 어깨가 굳으면 허리가 아프고, 발바닥이 굳으면 목이 당겨요. 모든 것이 이어져 있어요.",
-      formula:"콜라겐 · 엘라스틴 · 기질 · 온몸으로 이어진 구조 · 긴장의 전달",
+      id:"pain1", cat:"\ud1b5\uc99d", title:"근막 — 몸의 거미줄",
+      science:"근막은 콜라겐으로 된 결합조직이에요. 근육·힘줄·뼈·장기를 감싸고 지지하며 온몸에 그물처럼 이어져 있어요. 모든 것이 이어져 있어요.",
+      formula:"콜라겐 · 엘라스틴 · 기질 · 온몸으로 이어진 결합조직 층",
       visual:"~",
       yoga:{name:"바디 스캔 명상", breath:"들숨 — '이어짐' / 날숨 — '풀어짐'", duration:60, cue:"발끝에서 정수리까지 하나로 이어진 그물. 어디가 당기나요? 어디가 굳어 있나요?"},
       craft:"몸의 윤곽을 그리고 그 안에 이어지는 선을 그려 보세요. 근막 지도예요.",
+      src:["cleveland-fascia", "nccih-meditation"],
     },
     {
-      id:"pain2", cat:"통증", title:"만성 염증 — 통증의 뿌리",
-      science:"만성 염증은 조용히 타올라요. 혈관을 다치게 하고 통증을 만들어요. 현대 만성 질환의 공통된 뿌리예요. 운동·잠·식사가 방어의 삼각형이에요.",
-      formula:"IL-6·TNF-α·CRP가 오래 높음 · 내장지방 · 수면 부족",
+      id:"pain2", cat:"\ud1b5\uc99d", title:"만성 염증 — 통증의 뿌리",
+      science:"만성 염증은 몸속에서 낮게 오래 이어지는 염증이에요. 심혈관 질환, 2형 당뇨, 암 같은 만성 질환과 관련 있다고 보고돼요. 신체 활동 부족, 수면 부족, 식사 같은 생활 습관이 영향을 줘요.",
+      formula:"CRP 같은 염증 지표 · 생활 습관 요인: 신체 활동·수면·식사·스트레스",
       visual:"🔥",
-      yoga:{name:"아기 자세 + 긴 날숨", breath:"4박자 들숨 / 8박자 날숨", duration:90, cue:"긴 날숨이 미주신경을 깨우고 염증을 가라앉혀요."},
+      yoga:{name:"아기 자세 + 긴 날숨", breath:"4박자 들숨 / 8박자 날숨", duration:90, cue:"긴 날숨과 함께 등과 어깨가 느슨해지는 걸 느껴 보세요."},
       craft:"낮게 타는 작은 불꽃을 그려 보세요. 만성 염증 — 보이지 않고, 끈질겨요.",
+      src:["furman-2019", "nccih-relaxation"],
     },
   ],
   nutrition: [
     {
-      id:"food1", cat:"영양", title:"단백질 — 근육 지키기",
-      science:"단백질이 부족하면 근육이 빠져요. 나이가 들수록 더 많이 필요해요. 한 끼에 30~40g을 먹어야 근육 합성의 문턱을 넘어요.",
-      formula:"체중 1kg당 1.6~2.2g · 류신 3g 문턱 · 운동 후 30분",
+      id:"food1", cat:"\uc601\uc591", title:"단백질 — 근육 지키기",
+      science:"단백질은 근육을 지키는 재료예요. 나이가 들면 더 많은 단백질이 필요해서, 전문가들은 65세 이상에게 하루 체중 1kg당 1.0~1.2g 이상을 권해요. 운동 직후 몇 분보다 하루 동안 충분히 먹는 것이 더 중요해요.",
+      formula:"65세 이상: 하루 1.0~1.2g/kg 이상(PROT-AGE) · 근력 운동 시 약 1.6g/kg까지 효과(메타분석) · 하루 총량이 시간보다 중요",
       visual:"🥩",
-      yoga:{name:"태양 경배 + 운동 뒤 단백질", breath:"운동 뒤 30분 안에 단백질", duration:60, cue:"운동이 근육 단백질 합성의 문을 열어요. 30분 안에 단백질이 들어가야 해요."},
-      craft:"근육 합성의 시간 창을 그려 보세요. 황금 시간 — 운동 뒤 30분이에요.",
+      yoga:{name:"태양 경배 + 하루 단백질 고르게", breath:"끼니마다 단백질 식품을 골고루", duration:60, cue:"운동이 근육에 신호를 보내요. 오늘 끼니마다 단백질 식품을 챙겨 주세요."},
+      craft:"하루 세 끼 접시를 그리고 단백질 자리를 표시해 보세요. 고르게 나누는 것이 힘이에요.",
+      caution:"신장 질환이 있으면 단백질 섭취를 늘리기 전에 의료진과 상의하세요.",
+      src:["bauer-2013", "morton-2018", "schoenfeld-2013"],
     },
     {
-      id:"food2", cat:"영양", title:"혈당 — 포도당의 물결",
-      science:"혈당이 치솟으면 인슐린도 치솟아요. 이 롤러코스터가 췌장을 지치게 해요. 식이섬유와 식후 움직임이 혈당 급상승을 줄여요.",
-      formula:"공복 혈당 100 미만 · 식후 2시간 140 미만 · 당화혈색소(HbA1c) 5.7% 미만",
+      id:"food2", cat:"\uc601\uc591", title:"혈당 — 포도당의 물결",
+      science:"식사 뒤 혈당이 크게 오르면 인슐린도 많이 나와요. 식사 뒤 오래 앉아 있지 않고 가볍게 걸으면 식후 혈당과 인슐린 상승이 줄었다는 연구가 있어요.",
+      formula:"정상 기준(CDC): 공복 혈당 99mg/dL 이하 · 당화혈색소(A1C) 5.7% 미만 · 포도당부하 2시간 140mg/dL 이하",
       visual:"📈",
-      yoga:{name:"식후 10분 걷기", breath:"가볍고 편하게 · 근육이 포도당을 흡수해요", duration:60, cue:"식사 뒤 10분 움직이면 혈당 급상승이 30% 줄어요."},
-      craft:"혈당 그래프를 그려 보세요. 뾰족한 봉우리와 완만한 곡선 — 식이섬유가 만드는 차이예요.",
+      yoga:{name:"식후 가볍게 걷기", breath:"가볍고 편하게 · 근육이 포도당을 흡수해요", duration:60, cue:"식사 뒤 가볍게 움직이면 근육이 포도당을 써요."},
+      craft:"혈당 그래프를 그려 보세요. 뾰족한 봉우리와 완만한 곡선 — 식후 걷기가 만드는 차이예요.",
+      caution:"당뇨약이나 인슐린을 쓰고 있다면 운동 중 저혈당 증상(식은땀, 떨림)에 주의하세요.",
+      src:["cdc-diabetes-testing", "buffey-2022"],
     },
   ],
   cardiovascular: [
     {
-      id:"heart1", cat:"심혈관", title:"심장 — 멈추지 않는 엔진",
+      id:"heart1", cat:"\uc2ec\ud608\uad00", title:"심장 — 멈추지 않는 엔진",
       science:"동방결절이 전기 신호를 만들어요. 심방이 먼저 수축하고, 잠시 뒤 심실이 따라와요. 이 정확한 시차가 피를 효율적으로 밀어내요.",
-      formula:"동방결절(분당 60~100회) → 방실결절 → 히스 다발 → 푸르키니에 섬유",
+      formula:"동방결절 → 방실결절 → 히스 다발 → 푸르키니에 섬유 · 안정 시 심박수 분당 60~100회",
       visual:"♡",
       yoga:{name:"가슴에 손 얹기 — 박동 느끼기", breath:"4박자 들숨 / 4박자 날숨 · 심장 박동에 맞추기", duration:60, cue:"손바닥으로 심장 박동을 느껴 보세요. 동방결절이 만드는 리듬 — 태어난 뒤로 한 번도 멈춘 적이 없어요."},
       craft:"심전도 파형을 그려 보세요. P파 · QRS파 · T파 — 심장의 전기 언어예요.",
+      src:["nhlbi-heartbeat"],
     },
     {
-      id:"heart2", cat:"심혈관", title:"죽상동맥경화 — 소리 없이 좁아지는 길",
-      science:"LDL이 동맥 벽에 쌓여요. 산화되면 대식세포가 삼키고, 거품세포가 쌓여 플라크가 돼요. 수십 년 동안 소리 없이 진행돼요.",
-      formula:"LDL 산화 → 거품세포 → 플라크 → 협착 · ApoB · 운동은 HDL을 높여요",
+      id:"heart2", cat:"\uc2ec\ud608\uad00", title:"죽상동맥경화 — 소리 없이 좁아지는 길",
+      science:"콜레스테롤과 지방 같은 물질이 동맥 벽에 쌓여 플라크가 돼요. 플라크가 커지면 혈관이 좁아지고, 심근경색이나 뇌졸중의 원인이 될 수 있어요. 오랜 시간 소리 없이 진행될 수 있어요.",
+      formula:"콜레스테롤·지방·혈액세포 → 플라크 → 동맥 협착 · 꾸준한 신체 활동이 심혈관 위험을 낮춰요",
       visual:"⬡",
-      yoga:{name:"태양 경배 — 존 2 유산소", breath:"대화할 수 있는 속도 · 20~30분", duration:90, cue:"심박수 130~150. 존 2가 혈관 내피를 지켜요."},
+      yoga:{name:"태양 경배 — 대화할 수 있는 속도", breath:"말은 되고 노래는 어려운 강도 · 천천히 늘리기", duration:90, cue:"심박수 숫자보다 '말할 수 있는지'로 강도를 맞추세요."},
       craft:"건강한 혈관과 플라크가 찬 혈관의 단면을 그려 보세요. 소리 없는 좁아짐이에요.",
+      caution:"가슴 통증, 심한 숨참, 어지럼이 있으면 즉시 멈추고 의료진에게 연락하세요.",
+      src:["nhlbi-atherosclerosis", "who-activity", "cdc-intensity"],
     },
   ],
   lifestyle: [
     {
-      id:"life1", cat:"생활습관", title:"미주신경 — 떠도는 신경",
-      science:"뇌줄기에서 출발해 심장·폐·위·장까지 떠돌듯 뻗어 가요. 부교감신경의 중심축이에요. 날숨을 길게 하면 미주신경이 깨어나 스트레스가 줄어요.",
-      formula:"뇌줄기 → 심장·폐·위·장 · 80%가 몸에서 뇌로 가는 신호 · 부교감신경 축",
+      id:"life1", cat:"\uc0dd\ud65c\uc2b5\uad00", title:"미주신경 — 떠도는 신경",
+      science:"미주신경은 뇌줄기에서 심장·폐·위·장까지 뻗어 있는 부교감신경의 중심 통로예요. 느린 배 호흡과 긴 날숨이 미주신경을 자극해 몸을 차분하게 한다는 가설이 연구되고 있어요.",
+      formula:"뇌줄기 → 심장·폐·위·장 · 부교감신경 · 느린 호흡 → 심박변이도(HRV)↑",
       visual:"〜",
-      yoga:{name:"4-7-8 호흡", breath:"4박자 들숨 / 7박자 멈춤 / 8박자 날숨", duration:90, cue:"8박자 날숨이 미주신경을 깨워요. 심장이 느려지는 걸 느껴 보세요."},
+      yoga:{name:"4-7-8 호흡", breath:"4박자 들숨 / 7박자 멈춤 / 8박자 날숨", duration:90, cue:"긴 날숨에 심장이 차분해지는 걸 느껴 보세요."},
       craft:"뇌에서 장까지 굽이치는 선을 그려 보세요. 떠도는 신경의 길이에요.",
+      caution:"숨 참기가 불편하거나 어지러우면 멈춤 없이 4박자 들숨·6박자 날숨으로 하세요. 임신 중이거나 심장·폐 질환이 있으면 숨 참기는 피하세요.",
+      src:["gerritsen-2018", "zaccaro-2018"],
     },
     {
-      id:"life2", cat:"생활습관", title:"스트레스와 회복탄력성",
-      science:"스트레스가 나쁜 것만은 아니에요. 짧은 스트레스는 수행 능력을 높이고, 오래가는 스트레스가 문제예요. 회복탄력성은 같은 스트레스를 다르게 처리하는 힘이고, 훈련할 수 있어요.",
-      formula:"HPA 축: CRH → ACTH → 코르티솔 · 만성화 → 해마 위축 · 면역↓",
+      id:"life2", cat:"\uc0dd\ud65c\uc2b5\uad00", title:"스트레스와 회복탄력성",
+      science:"짧은 스트레스는 위기에 대처하도록 도와요. 하지만 오래 이어지면 잠과 면역·소화·심혈관계에 영향을 줄 수 있어요. 운동, 규칙적인 식사와 잠, 깊은 호흡 같은 이완 연습이 스트레스를 다루는 데 도움이 돼요.",
+      formula:"HPA 축: CRH → ACTH → 코르티솔 · 대처: 운동 · 잠 · 이완 호흡",
       visual:"⇄",
-      yoga:{name:"4-7-8 호흡 — 코르티솔 낮추기", breath:"4박자 들숨 / 7박자 멈춤 / 8박자 날숨", duration:90, cue:"긴 날숨이 코르티솔을 낮춰요. 스트레스 반응을 끄는 스위치예요."},
-      craft:"스트레스 곡선을 그려 보세요. 짧은 스트레스는 능력을 높이고 만성 스트레스는 무너뜨려요 — 뒤집힌 U자예요.",
+      yoga:{name:"4-7-8 호흡 — 이완 연습", breath:"4박자 들숨 / 7박자 멈춤 / 8박자 날숨", duration:90, cue:"긴 날숨과 함께 어깨의 힘을 내려놓으세요. 스트레스가 일상을 크게 흔들면 전문가와 이야기해 보세요."},
+      craft:"스트레스 곡선을 그려 보세요. 짧은 스트레스는 힘이 되고, 너무 길어지면 몸을 지치게 해요.",
+      caution:"숨 참기가 불편하거나 어지러우면 멈춤 없이 길게 내쉬기만 하세요.",
+      src:["nimh-stress", "nccih-relaxation"],
     },
   ],
   goals: [
     {
-      id:"goal1", cat:"목표", title:"건강수명 — 진짜 목표",
-      science:"수명은 늘었어요. 하지만 건강하게 사는 해는 따라가지 못해 아픈 채로 보내는 해가 너무 길어요. 건강수명을 늘리는 것이 진짜 목표예요.",
-      formula:"수명 - 질병·장애로 보낸 해 = 건강수명",
+      id:"goal1", cat:"\ubaa9\ud45c", title:"건강수명 — 진짜 목표",
+      science:"건강수명은 병이나 장애 없이 온전히 건강하게 사는 해의 기대치예요. 기대수명과 건강수명 사이의 차이만큼 아프거나 불편하게 지내는 시간이 생겨요. 그 틈을 줄이는 것이 진짜 목표예요.",
+      formula:"기대수명 − 건강하지 못한 기간 ≈ 건강수명(HALE, WHO)",
       visual:"◯",
-      yoga:{name:"산 자세 — 건강하게 서 있기", breath:"들숨 — '건강수명' / 날숨 — '지금부터'", duration:60, cue:"이 자세는 건강수명에 대한 투자예요. 그 틈은 바로 이 순간부터 좁혀져요."},
+      yoga:{name:"산 자세 — 건강하게 서 있기", breath:"들숨 — '건강수명' / 날숨 — '지금부터'", duration:60, cue:"이 자세 하나도 몸을 돌보는 시간이에요. 그 틈은 오늘부터 좁혀 갈 수 있어요."},
       craft:"막대그래프 두 개를 그려 보세요. 수명과 건강수명 — 그 사이의 틈이에요.",
+      src:["who-hale", "who-activity"],
     },
     {
-      id:"goal2", cat:"목표", title:"생활 습관의 힘",
-      science:"유전은 총을 장전하지만, 방아쇠를 당기는 건 생활 습관이에요. 당뇨·심혈관 질환·암의 80%는 생활 습관으로 예방할 수 있어요.",
-      formula:"유전 20% + 환경과 생활 습관 80% · 후성유전학",
+      id:"goal2", cat:"\ubaa9\ud45c", title:"생활 습관의 힘",
+      science:"만성 질환은 유전과 몸의 상태, 환경, 생활 습관이 함께 만들어요. WHO는 흡연, 건강하지 않은 식사, 해로운 음주, 신체 활동 부족을 바꿀 수 있는 대표적인 위험 요인으로 꼽아요. 유전은 바꿀 수 없지만 생활 습관은 내 손에 있어요.",
+      formula:"바꿀 수 있는 위험 요인(WHO): 흡연 · 식사 · 음주 · 신체 활동",
       visual:"80%",
-      yoga:{name:"태양 경배 — 하루의 중심축", breath:"매일 같은 시간, 같은 숨", duration:90, cue:"매일의 되풀이가 유전자 발현을 바꿔요. 요가는 염증을 막는 유전자를 켜요."},
-      craft:"유전(20%)과 생활 습관(80%)을 그려 보세요. 방아쇠는 내 손에 있어요.",
+      yoga:{name:"태양 경배 — 하루의 중심축", breath:"매일 같은 시간, 같은 숨", duration:90, cue:"매일의 되풀이가 습관이 돼요. 오늘의 한 번이 그 시작이에요."},
+      craft:"두 칸을 그려 보세요. 바꿀 수 없는 것과 바꿀 수 있는 것 — 방아쇠는 내 손에 있어요.",
+      src:["who-ncd", "who-activity"],
     },
   ],
 };
@@ -493,6 +523,7 @@ export default function BodyReportKR({onBack=()=>{}}) {
   const [answers, setAnswers] = useState({});
   const [scores, setScores] = useState({});
   const [aiReport, setAiReport] = useState("");
+  const [aiSources, setAiSources] = useState([]); // 서버가 검증한 출처 id만 담긴다
   const [aiError, setAiError] = useState("");   // 실패 안내는 보고서와 따로 둔다
   const [aiLoading, setAiLoading] = useState(false);
   const aiBusy = useRef(false);
@@ -544,7 +575,7 @@ export default function BodyReportKR({onBack=()=>{}}) {
     else {
       const sc = calcScores();
       setScores(sc);
-      setAiReport("");
+      setAiReport(""); setAiSources([]);
       setAiError("");
       setRecSessions(buildRecs(sc));
       setScreen("result");
@@ -569,7 +600,7 @@ export default function BodyReportKR({onBack=()=>{}}) {
     const withText = hasText ? window.confirm(AI_CONSENT.text) : false;
     aiBusy.current = true;
     setAiError("");
-    setAiReport("");
+    setAiReport(""); setAiSources([]);
     setAiLoading(true);
     // 실제로 응답한 문항만 빠짐없이 담는다. 미응답 문항은 채우지 않고 보내지 않는다
     const items = [];
@@ -601,8 +632,10 @@ export default function BodyReportKR({onBack=()=>{}}) {
       } else if(d.complete===false) {
         // 길이 제한으로 끊긴 보고서는 미완성임을 위아래에 분명히 표시한다
         setAiReport(AI_INCOMPLETE.top + d.report + AI_INCOMPLETE.bottom);
+        setAiSources(Array.isArray(d.sources) ? d.sources : []);
       } else {
         setAiReport(d.report);
+        setAiSources(Array.isArray(d.sources) ? d.sources : []);
       }
     } catch(e) {
       setAiError(AI_ERROR_MSG.default);
@@ -634,6 +667,8 @@ export default function BodyReportKR({onBack=()=>{}}) {
     fontSize:"0.88rem",borderRadius:10,marginBottom:8};
   const lbl = {fontSize:"0.6rem",color:T.stone,letterSpacing:"0.2em",marginBottom:8,display:"block"};
 
+  if(screen==="sources") return <SourcesScreen lang="ko" onBack={()=>setScreen("home")}/>;
+
   if(screen==="home") return (
     <div style={base}>
       <div style={{padding:"60px 24px 16px",textAlign:"center"}}>
@@ -654,7 +689,7 @@ export default function BodyReportKR({onBack=()=>{}}) {
         <Wave/>
         <div style={{fontSize:12,color:T.stone,textAlign:"center",margin:"12px 0"}}>이 앱이 하는 일</div>
         {[
-          {emoji:"📋",title:"100문항 자가 진단",sub:"수면·호흡·브레인·장건강·운동·통증·영양·심혈관·생활습관·목표",color:T.teal},
+          {emoji:"📋",title:"100문항 자가 점검",sub:"수면·호흡·브레인·장건강·운동·통증·영양·심혈관·생활습관·목표",color:T.teal},
           {emoji:"📊",title:"레이더 차트 결과",sub:"10개 영역 점수 · 빛나는 곳 · 돌봄이 필요한 곳",color:T.gold},
           {emoji:"✨",title:"AI 내 몸 보고서",sub:"과학적 언어와 시적 감수성으로 나의 몸 이야기",color:"#C4956A"},
           {emoji:"🔥",title:"맞춤 수련 세션",sub:"知·體·技·記 — 점수 기반 직접 실행",color:"#9B8DB4"},
@@ -667,6 +702,7 @@ export default function BodyReportKR({onBack=()=>{}}) {
             </div>
           </div>
         ))}
+        <button style={{...outBtn,marginTop:6}} onClick={()=>setScreen("sources")}>📚 근거 자료 · 출처 보기</button>
         <div style={{textAlign:"center",marginTop:20,fontSize:12,color:T.stone,lineHeight:2}}>
           사주가 태어난 시간을 읽듯,<br/>
           이 질문들은 지금 이 순간의 몸을 읽습니다.<br/>
@@ -802,6 +838,7 @@ export default function BodyReportKR({onBack=()=>{}}) {
               <div>
                 <div style={{fontSize:13,fontWeight:700,color:T.teal,marginBottom:14}}>✨ AI 맞춤 보고서</div>
                 <div style={{fontSize:14,lineHeight:2,color:T.white,whiteSpace:"pre-wrap"}}>{aiReport}</div>
+                <AiSources items={aiSources} lang="ko"/>
               </div>
             ):(
               <button style={bigBtn(true)} onClick={getAI}>✨ AI 맞춤 보고서 받기</button>
@@ -814,6 +851,7 @@ export default function BodyReportKR({onBack=()=>{}}) {
           <div style={{fontSize:12,color:T.stone,marginBottom:12}}>
             점수가 낮은 영역 순서로 추천됩니다
           </div>
+          <SafetyNote lang="ko"/>
           {recSessions.map(s=>{
             const c = CATS.find(x=>x.id===s.cat);
             const isDone = done[s.id];
@@ -828,6 +866,7 @@ export default function BodyReportKR({onBack=()=>{}}) {
                     </div>
                     <div style={{fontSize:14,fontWeight:600,marginBottom:4}}>{s.title}</div>
                     <div style={{fontSize:12,color:T.stone}}>{s.yoga.name}</div>
+                    <div style={{fontSize:11,color:T.teal,marginTop:4}}>📚 출처 {(s.src||[]).length}</div>
                   </div>
                   <div style={{fontSize:20,marginLeft:12,flexShrink:0,color:isDone?T.teal:T.stone}}>
                     {isDone?"◯":s.visual}
@@ -885,6 +924,7 @@ export default function BodyReportKR({onBack=()=>{}}) {
                 <div style={{fontSize:"0.86rem",lineHeight:1.9,marginBottom:10,color:T.white}}>{s.science}</div>
                 <div style={{fontFamily:"monospace",fontSize:"0.75rem",color:T.stone,lineHeight:1.6}}>{s.formula}</div>
               </div>
+              <SourceList ids={s.src} lang="ko"/>
               <p style={{fontSize:"0.72rem",color:T.stone,fontStyle:"italic",lineHeight:1.8,marginBottom:14}}>
                 소리 내어 세 번 읽어라. 입술이 먼저 기억한다.
               </p>
@@ -898,7 +938,9 @@ export default function BodyReportKR({onBack=()=>{}}) {
               <span style={lbl}>體 · 오늘의 수련</span>
               <div style={{fontSize:"1.1rem",fontWeight:600,marginBottom:5}}>{s.yoga.name}</div>
               <div style={{fontSize:"0.8rem",color:bc,lineHeight:1.8,marginBottom:18}}>{s.yoga.breath}</div>
+              <SafetyNote text={s.caution} lang="ko"/>
               <Timer duration={s.yoga.duration} cue={s.yoga.cue} onDone={()=>setYd(true)}/>
+              <SourceList ids={s.src} lang="ko"/>
               {yd&&(
                 <button style={{...outBtn,borderColor:bc,color:bc,marginTop:14}}
                   onClick={()=>setLearnStep("craft")}>몸이 기억했어요 → 그리기</button>
