@@ -111,7 +111,8 @@ function convertTags(s, numberer, allowP) {
   });
   if (bad) return null;
   const uniq = [...new Set(ns)].sort((a, b) => a - b);
-  const body = out.replace(/\s+$/, "");
+  // 태그가 빠진 자리에 남는 " ." " ," 같은 빈칸을 정리한다
+  const body = out.replace(/[ \t]+([.,;:!?。])/g, "$1").replace(/\s+$/, "");
   const trail = s.match(/\s*$/)[0];
   return uniq.length ? `${body} ${uniq.map(n => `[${n}]`).join("")}${trail}` : `${body}${trail}`;
 }
