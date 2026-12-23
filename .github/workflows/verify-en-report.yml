@@ -17,7 +17,9 @@ jobs:
         run: |
           js=$(curl -sS "$URL/asset-manifest.json" | python3 -c "import sys,json;print(json.load(sys.stdin)['files']['main.js'])"); echo "bundle $js"
           curl -sS "$URL$js" -o main.js
-          grep -q "동의하고 보내기" main.js && grep -q "Agree and send" main.js && ! grep -q "window.confirm" main.js && echo "PASS consent screen in bundle, no window.confirm"
+          for s in "Agree and send" "consent-agree" "consent-decline" "2026-12-23"; do grep -q "$s" main.js && echo "found: $s" || { echo "missing: $s"; exit 1; }; done
+          if grep -q "window.confirm" main.js; then echo "window.confirm still present"; exit 1; fi
+          echo "PASS consent screen in bundle, no window.confirm"
       - name: Without consent the server refuses
         run: |
           code=$(curl -sS -o r1.json -w '%{http_code}' -X POST "$URL/api/report" -H "Content-Type: application/json" -H "Origin: $URL" --data @.verify/no-consent.json)
