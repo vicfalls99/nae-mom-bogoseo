@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -6,140 +5,279 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>내 몸 보고서 | Privacy Policy</title>
 <style>
-body {
-  background: #1A2744;
-  color: #F8F9FA;
-  font-family: sans-serif;
-  line-height: 1.9;
-  margin: 0;
-  padding: 24px;
-}
-main {
-  max-width: 800px;
-  margin: auto;
-}
-h1, h2, a {
-  color: #4ECDC4;
-}
-section {
-  margin-bottom: 30px;
-}
-hr {
-  border: 0;
-  border-top: 1px solid #4ECDC4;
-  margin: 40px 0;
-}
+body { background:#1A2744; color:#F8F9FA; font-family:-apple-system, "Noto Sans KR", sans-serif; line-height:1.85; margin:0; padding:24px; }
+main { max-width:820px; margin:auto; }
+h1, h2, h3, a { color:#4ECDC4; }
+h1 { font-size:26px; margin-bottom:4px; }
+h2 { font-size:19px; margin-top:34px; }
+h3 { font-size:16px; margin-top:20px; }
+section { margin-bottom:26px; }
+hr { border:0; border-top:1px solid #4ECDC4; margin:48px 0; }
+table { width:100%; border-collapse:collapse; font-size:14px; margin:10px 0; }
+th, td { border:1px solid rgba(136,153,170,0.35); padding:8px 10px; vertical-align:top; text-align:left; }
+th { background:#111B33; color:#4ECDC4; width:28%; }
+.key { color:#F7C948; font-weight:700; font-size:1.08em; }
+.meta { color:#8899AA; font-size:14px; }
+.nav a { margin-right:14px; }
 </style>
 </head>
 <body>
 <main>
-<h1>내 몸 보고서</h1>
-<h2>개인정보처리방침</h2>
-<p>My Body Report · CosmoNomad</p>
-<p>출시 준비용 초안 / Draft</p>
+
+<p class="nav"><a href="#ko">한국어</a><a href="#en">English</a><a href="/">← 앱으로 돌아가기 / Back to app</a></p>
+
+<!-- ===================== 한국어 ===================== -->
+<article id="ko" lang="ko">
+<h1>내 몸 보고서 개인정보 처리방침</h1>
+<p class="meta">My Body Report · 운영: CosmoNomad / 숨은책방 Breathe&amp;Books<br>시행일: 2026년 12월 23일 · 동의 문구 버전 2026-12-23</p>
 
 <section>
-<h2>1. 개인정보 처리 목적</h2>
-<p>내 몸 보고서는 사용자의 건강 상태와 생활 습관에 대한 자기 이해를 돕기 위해 건강 설문, 영역별 점수, 맞춤형 수련 콘텐츠 및 AI 보고서를 제공합니다.</p>
+<h2>1. 한눈에 보기</h2>
+<ul>
+<li>회원가입이 없고, 이름·나이·연락처·계정·기기 식별자를 묻거나 수집하지 않습니다.</li>
+<li>100문항 설문, 점수, 기본 분석 보고서, 추천 수련은 <b>사용자의 기기 안에서만</b> 처리되며 외부로 전송되지 않습니다.</li>
+<li><span class="key">'AI 맞춤 보고서'를 요청하고 앱의 동의 화면에서 동의한 경우에만</span>, 설문 응답이 외부 AI 서비스인 <span class="key">Anthropic(미국)의 Claude API</span>로 전송됩니다.</li>
+<li>숨은책방 서버는 설문 응답을 저장하지 않습니다.</li>
+</ul>
 </section>
 
 <section>
-<h2>2. 처리하는 정보</h2>
-<p>수면, 호흡, 인지 상태, 장 건강, 운동, 통증, 영양, 심혈관 건강, 생활 습관 및 건강 목표에 관한 설문 응답과 점수를 처리합니다.</p>
-<p>주관식 응답에는 민감한 건강정보가 포함될 수 있습니다. 이름, 주민등록번호, 전화번호, 주소 등 개인 식별정보를 입력하지 마십시오.</p>
-<p>회원가입 없이 이용할 수 있도록 설계되어 있습니다.</p>
+<h2>2. 처리하는 개인정보 항목과 수집 방법</h2>
+<table>
+<tr><th>상황</th><th>처리하는 정보</th><th>수집 방법·위치</th></tr>
+<tr><td>설문·기본 보고서·수련</td><td>설문 응답, 10개 영역 점수</td><td>사용자 기기 안에서만 처리. 앱을 닫으면 사라지며 외부로 전송하지 않음</td></tr>
+<tr><td>AI 맞춤 보고서 (동의한 경우에만)</td><td><span class="key">10개 영역 점수, 응답한 문항의 질문과 고른 답(수면·통증·소화·심혈관 등 건강 정보 = 민감정보)</span><br>선택: 서술형 답변(별도 선택 동의 시에만)</td><td>사용자가 동의 화면에서 '동의하고 보내기'를 누를 때 앱이 전송</td></tr>
+<tr><td>AI 보고서 사용량 제한</td><td>접속 IP 주소를 되돌릴 수 없게 바꾼 값(해시)과 요청 횟수</td><td>AI 보고서 요청 시 서버가 자동 생성. 설문 내용과 연결하지 않음</td></tr>
+<tr><td>서비스 운영 기록</td><td>접속 IP, 요청 시각, 요청 주소 등 호스팅 플랫폼의 기본 요청 기록</td><td>호스팅 플랫폼(Vercel)이 자동 생성. 숨은책방은 설문 내용을 기록에 남기지 않음</td></tr>
+</table>
+<p>보내지 않는 정보: 이름·나이·연락처·계정·기기 식별자, 응답하지 않은 문항, (선택 동의를 하지 않은 경우) 서술형 답변.</p>
 </section>
 
 <section>
-<h2>3. 정보의 이용 및 외부 서비스</h2>
-<p>설문 점수 계산과 기본 결과는 사용자 기기에서 처리됩니다. AI 보고서 생성 요청 시 건강 점수와 설문 응답이 Anthropic의 Claude API로 전송될 수 있습니다.</p>
-<p>서버형 AI 기능에는 Vercel과 Upstash Redis가 사용되며, 서비스 운영 및 과도한 요청 방지를 위해 접속 IP와 사용량 정보가 처리될 수 있습니다.</p>
-<p>서버형 기능에서는 IP 해시값을 사용하고 이메일, 전화번호 및 주민등록번호 형식의 정보를 가리는 처리를 적용합니다. 이러한 처리가 완전한 익명화를 보장하지는 않습니다.</p>
+<h2>3. 이용 목적</h2>
+<ul>
+<li>설문 응답: 사용자가 요청한 AI 맞춤 보고서를 그 자리에서 한 번 만들기 위해서만 이용합니다. 광고, 추적, 판매, 프로필 작성, AI 학습에 이용하지 않습니다.</li>
+<li>IP 해시와 요청 횟수: 과도한 요청을 막아 서비스를 안정적으로 운영하기 위해서만 이용합니다.</li>
+</ul>
 </section>
 
 <section>
-<h2>4. 보관 및 삭제</h2>
-<p>설문 응답과 결과는 앱의 실행 메모리에서 임시로 관리됩니다. 확인된 앱 및 서버 코드에는 건강 설문을 별도의 영구 데이터베이스에 저장하는 기능이 없습니다.</p>
-<p>서버형 기능의 사용량 제한 카운터는 약 1시간 또는 25시간 후 만료되도록 설계되어 있습니다.</p>
-<p>외부 서비스의 데이터 및 접속 기록에는 해당 서비스의 보관 정책이 적용됩니다.</p>
-<p>외부 서비스의 보관 기간, 국외 이전 국가 및 처리 조건은 출시 전 실제 운영 설정에 맞추어 확정합니다.</p>
+<h2>4. 민감정보(건강 정보)의 처리</h2>
+<p>설문 응답에는 「개인정보 보호법」 제23조의 민감정보인 건강 관련 정보가 포함됩니다. 숨은책방은 AI 보고서를 위해 이 정보를 외부로 보내기 전에, 다른 동의와 구분하여 <span class="key">민감정보 이용에 대한 별도 동의</span>를 받습니다. 동의하지 않으면 전송하지 않으며, 기본 분석 보고서와 추천 수련은 그대로 이용할 수 있습니다.</p>
 </section>
 
 <section>
-<h2>5. 외부 서비스 개인정보 정책</h2>
-<p><a href="https://www.anthropic.com/legal/privacy">Anthropic</a></p>
-<p><a href="https://vercel.com/legal/privacy-policy">Vercel</a></p>
-<p><a href="https://upstash.com/privacy">Upstash</a></p>
+<h2>5. 개인정보의 국외 이전</h2>
+<p>숨은책방은 「개인정보 보호법」 제28조의8 제1항 제1호에 따라 정보주체의 <span class="key">국외 이전 별도 동의</span>를 받아 아래와 같이 개인정보를 국외로 이전합니다.</p>
+
+<h3>5-1. Anthropic — AI 보고서 생성</h3>
+<table>
+<tr><th>이전받는 자·연락처</th><td>Anthropic, PBC (미국 캘리포니아주 샌프란시스코) · privacy@anthropic.com</td></tr>
+<tr><th>이전 국가</th><td>미국</td></tr>
+<tr><th>이전 항목</th><td>10개 영역 점수, 응답한 문항의 질문과 고른 답(건강 정보), 선택 동의 시 서술형 답변(자동 가림 처리 후)</td></tr>
+<tr><th>이전 시기·방법</th><td>사용자가 동의 화면에서 '동의하고 보내기'를 누를 때, 숨은책방 서버를 거쳐 암호화된 연결(HTTPS)로 전송</td></tr>
+<tr><th>이용 목적</th><td>AI 맞춤 보고서 문장 생성 (Claude API)</td></tr>
+<tr><th>보유·이용 기간</th><td><span class="key">Anthropic은 API 입력과 출력을 30일 이내에 자동 삭제</span>합니다. 다만 이용 정책 위반이 의심되어 조사하거나 법령에 따라 필요한 경우 더 오래 보관할 수 있습니다. Anthropic의 상용 약관에 따라 이 데이터는 AI 모델 학습에 쓰이지 않습니다.</td></tr>
+<tr><th>거부 방법과 효과</th><td>동의 화면에서 '보내지 않기'를 누르거나 필수 동의를 체크하지 않으면 전송되지 않습니다. AI 보고서만 받을 수 없고, 기본 분석 보고서와 추천 수련은 그대로 이용할 수 있습니다.</td></tr>
+</table>
+
+<h3>5-2. Vercel — 서버 호스팅(처리 위탁)</h3>
+<table>
+<tr><th>이전받는 자·연락처</th><td>Vercel Inc. (미국 캘리포니아주) · privacy@vercel.com</td></tr>
+<tr><th>이전 국가</th><td>미국 (서버 함수 실행 리전: 미국 동부)</td></tr>
+<tr><th>이전 항목</th><td>AI 보고서 요청 내용(5-1의 항목, 전달 중에만 처리), 접속 IP·요청 시각 등 요청 기록</td></tr>
+<tr><th>이전 시기·방법</th><td>AI 보고서 요청 시 HTTPS로 전송</td></tr>
+<tr><th>이용 목적</th><td>앱 화면 제공과 AI 보고서 요청 중계</td></tr>
+<tr><th>보유·이용 기간</th><td>설문 응답은 저장하지 않습니다. 플랫폼 실행 기록은 요금제에 따라 1시간~1일 보관 후 삭제됩니다.</td></tr>
+<tr><th>거부 방법과 효과</th><td>AI 보고서를 요청하지 않으면 설문 응답이 전송되지 않습니다.</td></tr>
+</table>
+
+<h3>5-3. Upstash — 사용량 제한(처리 위탁)</h3>
+<table>
+<tr><th>이전받는 자·연락처</th><td>Upstash, Inc. (미국 캘리포니아주) · support@upstash.com</td></tr>
+<tr><th>이전 국가</th><td>미국</td></tr>
+<tr><th>이전 항목</th><td>IP 주소를 되돌릴 수 없게 바꾼 값(해시), 요청 횟수 (설문 응답은 보내지 않음)</td></tr>
+<tr><th>이전 시기·방법</th><td>AI 보고서 요청 시 HTTPS로 전송</td></tr>
+<tr><th>이용 목적</th><td>과도한 요청 방지</td></tr>
+<tr><th>보유·이용 기간</th><td>약 1시간 또는 25시간 후 자동 삭제</td></tr>
+<tr><th>거부 방법과 효과</th><td>AI 보고서를 요청하지 않으면 전송되지 않습니다.</td></tr>
+</table>
 </section>
 
 <section>
-<h2>6. 이용자의 권리</h2>
-<p>이용자는 개인정보의 열람, 정정, 삭제 및 처리 정지를 요청할 수 있습니다. AI 기능 사용 여부를 선택할 수 있으며 개인정보 관련 문의는 아래 연락처를 이용할 수 있습니다.</p>
+<h2>6. 보유 기간과 파기</h2>
+<ul>
+<li>기기 안의 설문 응답과 결과: 앱 실행 중 메모리에만 있고, 앱을 닫으면 사라집니다.</li>
+<li>숨은책방 서버: 설문 응답을 데이터베이스나 기록에 저장하지 않습니다. 보고서를 만든 뒤 즉시 버립니다.</li>
+<li>외부 서비스의 보관 기간은 5항과 같습니다.</li>
+</ul>
 </section>
 
 <section>
-<h2>7. 건강정보 및 의료 면책</h2>
-<p>본 서비스는 건강교육 및 생활 습관에 대한 자기 성찰을 목적으로 합니다. 의료기기가 아니며 의학적 진단, 치료 또는 전문 의료진의 상담을 대체하지 않습니다.</p>
+<h2>7. 안전성 확보 조치</h2>
+<ul>
+<li>모든 전송은 암호화된 연결(HTTPS)로만 이루어집니다.</li>
+<li>AI 서비스의 API 키는 서버에만 보관하며 앱에 들어 있지 않습니다.</li>
+<li>필요한 정보만 보냅니다: 응답한 문항만 보내고, 이름·연락처·기기 식별자는 수집하지 않습니다.</li>
+<li>서술형 답변은 별도 선택 동의가 있을 때만 보내며, 보내기 전에 앱과 서버에서 이메일·전화번호·주민등록번호·카드번호·웹 주소·SNS 아이디·주소 번지 형태를 자동으로 가립니다. 이 가림 처리는 완전한 익명화를 보장하지 않습니다.</li>
+<li>서버는 동의 화면의 필수 동의 표시가 없는 요청을 거부하고 외부 AI로 보내지 않습니다.</li>
+<li>IP 주소는 되돌릴 수 없는 해시값으로만 사용량 제한에 쓰고, 설문 내용과 연결하지 않습니다.</li>
+<li>외부 서비스는 각자의 개인정보 처리방침과 데이터 처리 약관에 따라 정보를 보호합니다: <a href="https://www.anthropic.com/legal/privacy">Anthropic</a>, <a href="https://vercel.com/legal/privacy-policy">Vercel</a>, <a href="https://upstash.com/privacy">Upstash</a>.</li>
+</ul>
 </section>
 
 <section>
-<h2>8. 개인정보 관련 문의</h2>
-<p>운영자: CosmoNomad / Breathe&amp;Books</p>
-<p>이메일:
-<a href="mailto:vicfalls3521@gmail.com">
-vicfalls3521@gmail.com
-</a></p>
-<p>대한민국 강원특별자치도 고성군</p>
+<h2>8. 이용자의 권리</h2>
+<p>이용자는 언제든지 AI 보고서 전송에 동의하지 않을 수 있으며, 동의는 요청할 때마다 새로 받습니다. 개인정보의 열람·정정·삭제·처리정지를 요청할 수 있습니다. 다만 숨은책방은 설문 응답을 저장하지 않고 이용자를 식별할 정보도 갖고 있지 않아, 저장된 정보가 없을 수 있습니다. Anthropic 등 외부 서비스에 남아 있는 정보는 5항의 보관 기간이 지나면 자동 삭제됩니다.</p>
+<p>만 14세 미만은 AI 맞춤 보고서 기능을 이용할 수 없습니다.</p>
 </section>
+
+<section>
+<h2>9. 건강정보 및 의료 면책</h2>
+<p>내 몸 보고서는 건강 교육과 생활 습관 점검을 위한 앱이며 의료기기가 아닙니다. 의학적 진단·치료·전문 의료진의 상담을 대신하지 않습니다.</p>
+</section>
+
+<section>
+<h2>10. 개인정보 보호 담당 및 문의</h2>
+<p>개인정보 보호 담당: 숨은책방 Breathe&amp;Books 개인정보 담당 (운영자 CosmoNomad)<br>
+이메일: <a href="mailto:vicfalls3521@gmail.com">vicfalls3521@gmail.com</a><br>
+주소: 대한민국 강원특별자치도 고성군</p>
+<p>개인정보 침해 신고·상담: 개인정보침해신고센터(국번 없이 118, privacy.kisa.or.kr), 개인정보 분쟁조정위원회(1833-6972, www.kopico.go.kr)</p>
+</section>
+
+<section>
+<h2>11. 처리방침의 변경</h2>
+<p>이 처리방침이 바뀌면 시행일과 동의 문구 버전을 갱신하여 이 페이지에 공개합니다. 전송 항목이나 받는 곳이 바뀌면 앱의 동의 화면에서 다시 동의를 받습니다.</p>
+</section>
+</article>
 
 <hr>
 
-<div lang="en">
-<h1>My Body Report</h1>
-<h2>Privacy Policy</h2>
-<p>Draft for release preparation</p>
+<!-- ===================== English ===================== -->
+<article id="en" lang="en">
+<h1>My Body Report Privacy Policy</h1>
+<p class="meta">내 몸 보고서 · Operated by CosmoNomad / breathe&amp;books (숨은책방)<br>Effective: December 23, 2026 · Consent text version 2026-12-23</p>
 
-<h2>1. Purpose</h2>
-<p>My Body Report provides health questionnaires, wellness scores, personalized educational activities and AI-generated reports to support self-awareness and healthy lifestyles.</p>
+<section>
+<h2>1. Summary</h2>
+<ul>
+<li>There is no account. The app does not ask for or collect your name, age, contact details, account or device identifiers.</li>
+<li>The 100-question survey, scores, basic analysis report and recommended practices are processed <b>only on your device</b> and are not transmitted.</li>
+<li><span class="key">Only when you request the "AI report" and agree on the in-app consent screen</span> are your survey responses sent to an external AI service, <span class="key">the Claude API of Anthropic (USA)</span>.</li>
+<li>The breathe&amp;books server does not store your survey responses.</li>
+</ul>
+</section>
 
-<h2>2. Information Processed</h2>
-<p>The app processes questionnaire responses and scores concerning sleep, breathing, cognition, gut health, exercise, pain, nutrition, cardiovascular health, lifestyle and wellness goals.</p>
-<p>Written answers may contain sensitive health information. Please do not enter names, identification numbers, telephone numbers or addresses.</p>
-<p>The app is designed to be used without account registration.</p>
+<section>
+<h2>2. Data we process and how it is collected</h2>
+<table>
+<tr><th>Situation</th><th>Data</th><th>How / where</th></tr>
+<tr><td>Survey, basic report, practices</td><td>Survey answers, 10 area scores</td><td>Processed only on your device; cleared when the app is closed; never transmitted</td></tr>
+<tr><td>AI report (only with your consent)</td><td><span class="key">10 area scores; the question and chosen answer for each item you answered (health information such as sleep, pain, digestion and heart health — sensitive data)</span><br>Optional: written answers (only with separate optional consent)</td><td>Sent by the app when you tap "Agree and send" on the consent screen</td></tr>
+<tr><td>AI report rate limiting</td><td>A one-way hash of your IP address and a request count</td><td>Created by the server when you request an AI report; not linked to survey content</td></tr>
+<tr><td>Service operation logs</td><td>Standard request logs of the hosting platform (IP address, time, requested URL)</td><td>Created automatically by the hosting platform (Vercel); breathe&amp;books does not write survey content to logs</td></tr>
+</table>
+<p>Not sent: name, age, contact details, account or device identifiers, unanswered items, and written answers unless you give the optional consent.</p>
+</section>
 
-<h2>3. Data Use and External Services</h2>
-<p>Basic scores and results are calculated on the user's device. When an AI report is requested, health scores and questionnaire responses may be transmitted to the Anthropic Claude API.</p>
-<p>The server-based implementation uses Vercel and Upstash Redis. IP addresses and request counts may be processed for service operation and abuse prevention.</p>
-<p>The server-based implementation uses hashed IP identifiers and masks certain patterns resembling email addresses, telephone numbers and Korean resident registration numbers. This does not guarantee complete anonymization.</p>
+<section>
+<h2>3. Purposes</h2>
+<ul>
+<li>Survey responses: used only to create, once and on request, the AI report you asked for. Never used for advertising, tracking, sale, profiling or AI training.</li>
+<li>IP hash and request counts: used only to prevent excessive requests and keep the service stable.</li>
+</ul>
+</section>
 
-<h2>4. Retention and Deletion</h2>
-<p>Questionnaire responses and results are held temporarily in application memory. The reviewed application and server code does not include a dedicated permanent database for health questionnaire responses.</p>
-<p>Server-side rate-limit counters are designed to expire after approximately one hour or 25 hours.</p>
-<p>External providers apply their own retention policies. Retention periods, international transfer destinations and processing arrangements will be finalized against the production configuration before release.</p>
+<section>
+<h2>4. Sensitive (health) information</h2>
+<p>Survey responses include health-related information, which is sensitive data under Article 23 of Korea's Personal Information Protection Act. Before this information is sent for the AI report, we obtain <span class="key">separate consent for the use of sensitive data</span>. Without it, nothing is sent, and the basic report and practices remain available.</p>
+</section>
 
-<h2>5. External Privacy Policies</h2>
-<p><a href="https://www.anthropic.com/legal/privacy">Anthropic</a></p>
-<p><a href="https://vercel.com/legal/privacy-policy">Vercel</a></p>
-<p><a href="https://upstash.com/privacy">Upstash</a></p>
+<section>
+<h2>5. International transfers and third parties</h2>
+<p>With your <span class="key">separate consent to international transfer</span> (Article 28-8(1)(1) of the Personal Information Protection Act), personal data is transferred as follows.</p>
 
-<h2>6. User Rights</h2>
-<p>Users may request access, correction, deletion or restriction of their personal information. Use of the AI report feature is optional. Privacy inquiries may be sent to the contact below.</p>
+<h3>5-1. Anthropic — AI report generation</h3>
+<table>
+<tr><th>Recipient / contact</th><td>Anthropic, PBC (San Francisco, California, USA) · privacy@anthropic.com</td></tr>
+<tr><th>Country</th><td>United States</td></tr>
+<tr><th>Data</th><td>10 area scores; questions and chosen answers (health information); written answers (after automatic masking) only with optional consent</td></tr>
+<tr><th>When / how</th><td>When you tap "Agree and send", via the breathe&amp;books server over an encrypted connection (HTTPS)</td></tr>
+<tr><th>Purpose</th><td>Generating the AI report text (Claude API)</td></tr>
+<tr><th>Retention</th><td><span class="key">Anthropic automatically deletes API inputs and outputs within 30 days</span>, except where it needs to keep them longer to investigate suspected usage-policy violations or as required by law. Under Anthropic's commercial terms, this data is not used to train AI models.</td></tr>
+<tr><th>How to refuse / effect</th><td>Tap "Don't send" or leave a required box unticked, and nothing is sent. Only the AI report is unavailable; the basic report and practices remain available.</td></tr>
+</table>
 
-<h2>7. Medical Disclaimer</h2>
-<p>This service is intended for wellness education and lifestyle reflection. It is not a medical device and does not replace medical diagnosis, treatment or professional medical advice.</p>
+<h3>5-2. Vercel — server hosting (processor)</h3>
+<table>
+<tr><th>Recipient / contact</th><td>Vercel Inc. (California, USA) · privacy@vercel.com</td></tr>
+<tr><th>Country</th><td>United States (server function region: US East)</td></tr>
+<tr><th>Data</th><td>The AI report request (data in 5-1, processed in transit only); request logs such as IP address and time</td></tr>
+<tr><th>When / how</th><td>Over HTTPS when you request an AI report</td></tr>
+<tr><th>Purpose</th><td>Serving the app and relaying AI report requests</td></tr>
+<tr><th>Retention</th><td>Survey responses are not stored. Platform runtime logs are kept for 1 hour to 1 day depending on the plan, then deleted.</td></tr>
+<tr><th>How to refuse / effect</th><td>If you do not request an AI report, no survey responses are sent.</td></tr>
+</table>
 
-<h2>8. Contact</h2>
-<p>Developer: CosmoNomad / Breathe&amp;Books</p>
-<p>Email:
-<a href="mailto:vicfalls3521@gmail.com">
-vicfalls3521@gmail.com
-</a></p>
-<p>Goseong, Republic of Korea</p>
-</div>
+<h3>5-3. Upstash — rate limiting (processor)</h3>
+<table>
+<tr><th>Recipient / contact</th><td>Upstash, Inc. (California, USA) · support@upstash.com</td></tr>
+<tr><th>Country</th><td>United States</td></tr>
+<tr><th>Data</th><td>A one-way hash of your IP address and a request count (no survey responses)</td></tr>
+<tr><th>When / how</th><td>Over HTTPS when you request an AI report</td></tr>
+<tr><th>Purpose</th><td>Preventing excessive requests</td></tr>
+<tr><th>Retention</th><td>Automatically deleted after about 1 hour or 25 hours</td></tr>
+<tr><th>How to refuse / effect</th><td>If you do not request an AI report, nothing is sent.</td></tr>
+</table>
+</section>
 
-<hr>
-<p>© 2026 CosmoNomad · Breathe&amp;Books</p>
-<p><a href="/">내 몸 보고서 / Back to Home</a></p>
+<section>
+<h2>6. Retention and deletion</h2>
+<ul>
+<li>Survey answers and results on your device stay in memory while the app runs and are cleared when it closes.</li>
+<li>The breathe&amp;books server does not store survey responses in any database or log; they are discarded once the report is created.</li>
+<li>Retention by third parties is described in section 5.</li>
+</ul>
+</section>
+
+<section>
+<h2>7. Security measures</h2>
+<ul>
+<li>All transmissions use encrypted connections (HTTPS).</li>
+<li>The AI service API key is kept only on the server, never in the app.</li>
+<li>Data minimization: only answered items are sent; no names, contact details or device identifiers are collected.</li>
+<li>Written answers are sent only with separate optional consent and are first masked in the app and on the server for patterns resembling email addresses, phone, ID and card numbers, URLs, social media handles and street-address numbers. Masking does not guarantee full anonymization.</li>
+<li>The server rejects requests that do not carry the required consent from the consent screen and does not send them to the AI service.</li>
+<li>IP addresses are used only as one-way hashes for rate limiting and are not linked to survey content.</li>
+<li>Third parties protect the data under their own privacy policies and data processing terms: <a href="https://www.anthropic.com/legal/privacy">Anthropic</a>, <a href="https://vercel.com/legal/privacy-policy">Vercel</a>, <a href="https://upstash.com/privacy">Upstash</a>.</li>
+</ul>
+</section>
+
+<section>
+<h2>8. Your rights</h2>
+<p>You may decline to send data for the AI report at any time; consent is requested every time you ask for a report. You may request access, correction, deletion or suspension of processing of your personal data. Because we do not store survey responses or hold information that identifies you, there may be no stored data to provide. Data held by third parties such as Anthropic is deleted automatically after the retention periods in section 5.</p>
+<p>The AI report feature is not available to children under 14.</p>
+</section>
+
+<section>
+<h2>9. Medical disclaimer</h2>
+<p>My Body Report is a health-education and lifestyle self-check app, not a medical device. It does not replace medical diagnosis, treatment or advice from a healthcare professional.</p>
+</section>
+
+<section>
+<h2>10. Contact</h2>
+<p>Privacy contact: breathe&amp;books (숨은책방) privacy desk (operator: CosmoNomad)<br>
+Email: <a href="mailto:vicfalls3521@gmail.com">vicfalls3521@gmail.com</a><br>
+Address: Goseong-gun, Gangwon State, Republic of Korea</p>
+</section>
+
+<section>
+<h2>11. Changes</h2>
+<p>If this policy changes, we will update the effective date and consent text version on this page. If the data sent or its recipients change, we will ask for your consent again on the in-app consent screen.</p>
+</section>
+</article>
+
+<p class="nav" style="margin-top:40px"><a href="#ko">한국어</a><a href="#en">English</a><a href="/">← 앱으로 돌아가기 / Back to app</a></p>
 </main>
 </body>
 </html>

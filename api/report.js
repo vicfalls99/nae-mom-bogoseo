@@ -4,6 +4,7 @@
 
 const crypto = require("crypto");
 const { evidencePrompt, applyEvidence } = require("./_evidence");
+const { CONSENT_VERSION, maskPII } = require("../src/piiMask");
 
 // ── 설정 (Vercel 환경변수로 조정 가능) ─────────────────────────
 const MODEL = process.env.ANTHROPIC_MODEL || "claude-haiku-5-5";
@@ -95,12 +96,13 @@ function send(res, status, obj) {
   res.json(obj);
 }
 
-// 서버에서도 한 번 더: 이메일·주민번호·전화번호 형태를 가린다
-function maskPII(t) {
-  return String(t || "")
-    .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, "[*]")
-    .replace(/\d{6}\s*-\s*\d{7}/g, "[*]")
-    .replace(/\+?\d[\d\s-]{7,}\d/g, "[*]");
+// 서술형 답변 가림은 앱과 같은 규칙(src/piiMask.js)으로 서버에서 한 번 더 적용한다
+
+function hasConsent(body) {
+  const c = body && body.consent;
+  return !!(c && typeof c === "object" &&
+    c.v === CONSENT_VERSION && c.sensitive === true && c.transfer === true &&
+    typeof c.text === "boolean" && c.text === body.textIncluded);
 }
 
 function clean(s, max) {
@@ -395,6 +397,9 @@ module.exports = async function handler(req, res) {
   if (len > 80000) return send(res, 413, { error: "too_large" }); // 서술형 15×1,000자(한글) 포함 최대 약 60KB
   let body = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = null; } }
+  // 3-1) 동의 확인: 앱의 동의 화면에서 필수 동의(민감정보 이용·국외 이전)를 마친 요청만 외부 AI로 보낸다.
+  //      서술형 답변은 선택 동의와 일치할 때만 받는다. 동의가 없으면 Anthropic을 호출하지 않는다.
+  if (!hasConsent(body)) return send(res, 400, { error: "consent_required" });
   const input = validate(body);
   if (!input) return send(res, 400, { error: "invalid" });
 

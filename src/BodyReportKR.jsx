@@ -1,5 +1,7 @@
 import { useState, useRef } from "react";
 import { SourceList, SafetyNote, AiSources, SourcesScreen } from "./HealthSources";
+import AiConsent from "./AiConsent";
+import { maskPII } from "./piiMask";
 
 const T = {
   navy:"#1A2744", dk:"#111B33", lt:"#243260",
@@ -407,19 +409,7 @@ const AI_ERROR_MSG = {
   default: "지금은 AI 보고서를 만들 수 없어요. 잠시 뒤 다시 시도해 주세요.\n위의 기본 분석 보고서는 언제든 볼 수 있어요.",
 };
 
-// 서술형 답변 속 연락처·주민번호 같은 식별 정보는 보내기 전에 가린다
-function maskPII(t) {
-  return String(t||"")
-    .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g,"[*]")
-    .replace(/\d{6}\s*-\s*\d{7}/g,"[*]")
-    .replace(/\+?\d[\d\s-]{7,}\d/g,"[*]");
-}
-
-// AI 보고서 전송 동의 안내 (가림 처리가 완벽하지 않다는 점까지 정확히 알린다)
-const AI_CONSENT = {
-  main: "AI 맞춤 보고서를 만들려면 설문 응답을 Anthropic(미국)의 AI 서버로 보내야 해요.\n\n• 보내는 것: 10개 영역 점수, 응답한 문항의 질문과 고른 답\n• 보내지 않는 것: 응답하지 않은 문항. 이름·나이·연락처는 묻지도 보내지도 않아요.\n\n설문 응답에는 수면·통증·소화 같은 건강 상태가 담겨 있어요. 보낸 내용은 Anthropic의 개인정보 처리방침에 따라 처리되며, 숨은책방은 응답을 저장하지 않아요.\n\n보내지 않아도 위의 기본 분석 보고서는 그대로 볼 수 있어요. 보낼까요?",
-  text: "서술형 답변도 함께 보낼까요?\n\n함께 보내면 더 깊이 있는 보고서가 되지만, 직접 쓴 글에는 나를 알아볼 수 있는 내용이 담길 수 있어요. 전화번호·이메일 형태는 자동으로 가리지만 완벽하지 않아요.\n\n이름·주소·직장·병원명처럼 나를 알아볼 수 있는 내용을 적었다면 '취소'를 눌러 주세요. 취소하면 선택형 응답만 보내요.\n(서술형 답변은 문항당 1,000자까지 보내요.)",
-};
+// 서술형 답변 가림(maskPII)과 동의 버전은 ./piiMask, 전송 동의 화면은 ./AiConsent 에 있다
 
 const AI_INCOMPLETE = {
   top: "⚠️ 미완성 보고서\n길이 제한 때문에 AI 보고서가 끝까지 작성되지 못했어요. 아래는 중간까지의 내용이에요.\n\n",
@@ -524,6 +514,7 @@ export default function BodyReportKR({onBack=()=>{}}) {
   const [scores, setScores] = useState({});
   const [aiReport, setAiReport] = useState("");
   const [aiSources, setAiSources] = useState([]); // 서버가 검증한 출처 id만 담긴다
+  const [consentOpen, setConsentOpen] = useState(null); // 전송 동의 화면 (null이면 닫힘)
   const [aiError, setAiError] = useState("");   // 실패 안내는 보고서와 따로 둔다
   const [aiLoading, setAiLoading] = useState(false);
   const aiBusy = useRef(false);
@@ -591,13 +582,19 @@ export default function BodyReportKR({onBack=()=>{}}) {
     }
   }
 
-  async function getAI() {
+  // 1단계: 동의 화면만 연다. 이 단계에서는 아무것도 전송하지 않는다
+  function getAI() {
     if(aiBusy.current) return;                 // 연속 탭으로 인한 중복 요청 방지
-    if(!window.confirm(AI_CONSENT.main)) return;
-    // 서술형 답변은 직접 쓴 글이라 따로 동의를 받는다 (민감정보 최소 전송)
     const hasText = CAT_KEYS.some(k=>(QS[k]||[]).some((q2,i)=>
       q2.type==="text" && String(answers[`${k}_${i}`]||"").trim()));
-    const withText = hasText ? window.confirm(AI_CONSENT.text) : false;
+    setConsentOpen({ hasText });
+  }
+
+  // 2단계: 동의 화면에서 필수 동의를 마친 경우에만 호출된다
+  async function sendAI({ withText, consent }) {
+    setConsentOpen(null);
+    if(aiBusy.current) return;
+    if(!consent || !consent.sensitive || !consent.transfer) return;   // 동의 없이는 전송하지 않는다
     aiBusy.current = true;
     setAiError("");
     setAiReport(""); setAiSources([]);
@@ -621,7 +618,7 @@ export default function BodyReportKR({onBack=()=>{}}) {
       const res = await fetch("/api/report",{
         method:"POST",
         headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({lang:"ko", scores, items, count:items.length, textIncluded:withText}),
+        body:JSON.stringify({lang:"ko", scores, items, count:items.length, textIncluded:withText, consent}),
       });
       const d = await res.json().catch(()=>({}));
       if(!res.ok) {
@@ -703,6 +700,8 @@ export default function BodyReportKR({onBack=()=>{}}) {
           </div>
         ))}
         <button style={{...outBtn,marginTop:6}} onClick={()=>setScreen("sources")}>📚 근거 자료 · 출처 보기</button>
+        <a href="/privacy.html" target="_blank" rel="noopener noreferrer"
+          style={{display:"block",textAlign:"center",fontSize:12.5,color:T.teal,margin:"4px 0 0",textDecoration:"underline"}}>🔒 개인정보 처리방침</a>
         <div style={{textAlign:"center",marginTop:20,fontSize:12,color:T.stone,lineHeight:2}}>
           사주가 태어난 시간을 읽듯,<br/>
           이 질문들은 지금 이 순간의 몸을 읽습니다.<br/>
@@ -821,6 +820,10 @@ export default function BodyReportKR({onBack=()=>{}}) {
             <div style={{fontSize:13,fontWeight:700,color:T.teal,marginBottom:14}}>기본 분석 보고서</div>
             <div style={{fontSize:14,lineHeight:2,color:T.white,whiteSpace:"pre-wrap"}}>{buildBasicReport(scores)}</div>
           </div>
+          {consentOpen && (
+            <AiConsent lang="ko" hasText={consentOpen.hasText}
+              onAgree={sendAI} onDecline={()=>setConsentOpen(null)}/>
+          )}
           <div style={card()}>
             {aiLoading?(
               <div style={{textAlign:"center",padding:"32px 0"}}>
@@ -841,7 +844,12 @@ export default function BodyReportKR({onBack=()=>{}}) {
                 <AiSources items={aiSources} lang="ko"/>
               </div>
             ):(
-              <button style={bigBtn(true)} onClick={getAI}>✨ AI 맞춤 보고서 받기</button>
+              <div>
+                <button style={bigBtn(true)} onClick={getAI}>✨ AI 맞춤 보고서 받기</button>
+                <div style={{fontSize:11.5,color:T.stone,textAlign:"center",lineHeight:1.7,marginTop:8}}>
+                  AI 보고서는 동의 후에만 설문 응답을 Anthropic(미국)으로 보내요. <a href="/privacy.html" target="_blank" rel="noopener noreferrer" style={{color:T.teal}}>개인정보 처리방침</a>
+                </div>
+              </div>
             )}
           </div>
           <Wave/>

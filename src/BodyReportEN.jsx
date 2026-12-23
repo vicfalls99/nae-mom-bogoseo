@@ -1,5 +1,7 @@
 import { useState, useRef } from "react";
 import { SourceList, SafetyNote, AiSources, SourcesScreen } from "./HealthSources";
+import AiConsent from "./AiConsent";
+import { maskPII } from "./piiMask";
 
 const T = {
   navy:"#1A2744", dk:"#111B33", lt:"#243260",
@@ -396,19 +398,7 @@ const AI_ERROR_MSG = {
   default: "The AI report can't be created right now. Please try again later.\nThe basic analysis report above is always available.",
 };
 
-// 서술형 답변 속 연락처·주민번호 같은 식별 정보는 보내기 전에 가린다
-function maskPII(t) {
-  return String(t||"")
-    .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g,"[*]")
-    .replace(/\d{6}\s*-\s*\d{7}/g,"[*]")
-    .replace(/\+?\d[\d\s-]{7,}\d/g,"[*]");
-}
-
-// Consent notice for the AI report (states plainly that masking is not perfect)
-const AI_CONSENT = {
-  main: "To create your AI report, your survey responses need to be sent to Anthropic's AI servers (USA).\n\n• Sent: your 10 area scores, and the question and chosen answer for each item you answered\n• Not sent: items you left unanswered. This app never asks for or sends your name, age or contact details.\n\nYour responses describe your health, such as sleep, pain and digestion. What is sent is handled under Anthropic's privacy policy, and breathe&books does not store your responses.\n\nIf you don't send them, the basic analysis report above stays available. Send?",
-  text: "Include your written answers too?\n\nThey make the report deeper, but text you wrote yourself may contain details that identify you. Phone numbers and emails are masked automatically, but masking is not perfect.\n\nIf you wrote anything identifying, such as a name, address, workplace or clinic, press 'Cancel' and only your multiple-choice responses will be sent.\n(Written answers are sent up to 1,000 characters each.)",
-};
+// 서술형 답변 가림(maskPII)과 동의 버전은 ./piiMask, 전송 동의 화면은 ./AiConsent 에 있다
 
 const AI_INCOMPLETE = {
   top: "⚠️ Incomplete report\nThe AI report hit its length limit before it could finish. Below is what was written so far.\n\n",
@@ -513,6 +503,7 @@ export default function BodyReportEN({onBack=()=>{}}) {
   const [scores, setScores] = useState({});
   const [aiReport, setAiReport] = useState("");
   const [aiSources, setAiSources] = useState([]); // 서버가 검증한 출처 id만 담긴다
+  const [consentOpen, setConsentOpen] = useState(null); // 전송 동의 화면 (null이면 닫힘)
   const [aiError, setAiError] = useState("");   // 실패 안내는 보고서와 따로 둔다
   const [aiLoading, setAiLoading] = useState(false);
   const aiBusy = useRef(false);
@@ -579,13 +570,19 @@ export default function BodyReportEN({onBack=()=>{}}) {
     }
   }
 
-  async function getAI() {
+  // 1단계: 동의 화면만 연다. 이 단계에서는 아무것도 전송하지 않는다
+  function getAI() {
     if(aiBusy.current) return;                 // 연속 탭으로 인한 중복 요청 방지
-    if(!window.confirm(AI_CONSENT.main)) return;
-    // 서술형 답변은 직접 쓴 글이라 따로 동의를 받는다 (민감정보 최소 전송)
     const hasText = CAT_KEYS.some(k=>(QS[k]||[]).some((q2,i)=>
       q2.type==="text" && String(answers[`${k}_${i}`]||"").trim()));
-    const withText = hasText ? window.confirm(AI_CONSENT.text) : false;
+    setConsentOpen({ hasText });
+  }
+
+  // 2단계: 동의 화면에서 필수 동의를 마친 경우에만 호출된다
+  async function sendAI({ withText, consent }) {
+    setConsentOpen(null);
+    if(aiBusy.current) return;
+    if(!consent || !consent.sensitive || !consent.transfer) return;   // 동의 없이는 전송하지 않는다
     aiBusy.current = true;
     setAiError("");
     setAiReport(""); setAiSources([]);
@@ -609,7 +606,7 @@ export default function BodyReportEN({onBack=()=>{}}) {
       const res = await fetch("/api/report",{
         method:"POST",
         headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({lang:"en", scores, items, count:items.length, textIncluded:withText}),
+        body:JSON.stringify({lang:"en", scores, items, count:items.length, textIncluded:withText, consent}),
       });
       const d = await res.json().catch(()=>({}));
       if(!res.ok) {
@@ -691,6 +688,8 @@ export default function BodyReportEN({onBack=()=>{}}) {
           </div>
         ))}
         <button style={{...outBtn,marginTop:6}} onClick={()=>setScreen("sources")}>📚 Evidence & Sources</button>
+        <a href="/privacy.html" target="_blank" rel="noopener noreferrer"
+          style={{display:"block",textAlign:"center",fontSize:12.5,color:T.teal,margin:"4px 0 0",textDecoration:"underline"}}>🔒 Privacy Policy</a>
         <div style={{textAlign:"center",marginTop:20,fontSize:12,color:T.stone,lineHeight:2}}>
           Like a horoscope reads the moment of your birth,<br/>
           these questions read the state of your body <em>right now</em>.<br/>
@@ -809,6 +808,10 @@ export default function BodyReportEN({onBack=()=>{}}) {
             <div style={{fontSize:13,fontWeight:700,color:T.teal,marginBottom:14}}>Basic Analysis Report</div>
             <div style={{fontSize:14,lineHeight:2,color:T.white,whiteSpace:"pre-wrap"}}>{buildBasicReport(scores)}</div>
           </div>
+          {consentOpen && (
+            <AiConsent lang="en" hasText={consentOpen.hasText}
+              onAgree={sendAI} onDecline={()=>setConsentOpen(null)}/>
+          )}
           <div style={card()}>
             {aiLoading?(
               <div style={{textAlign:"center",padding:"32px 0"}}>
@@ -829,7 +832,12 @@ export default function BodyReportEN({onBack=()=>{}}) {
                 <AiSources items={aiSources} lang="en"/>
               </div>
             ):(
-              <button style={bigBtn(true)} onClick={getAI}>✨ Get My AI Body Report</button>
+              <div>
+                <button style={bigBtn(true)} onClick={getAI}>✨ Get My AI Body Report</button>
+                <div style={{fontSize:11.5,color:T.stone,textAlign:"center",lineHeight:1.7,marginTop:8}}>
+                  The AI report sends your survey responses to Anthropic (USA) only after you agree. <a href="/privacy.html" target="_blank" rel="noopener noreferrer" style={{color:T.teal}}>Privacy Policy</a>
+                </div>
+              </div>
             )}
           </div>
           <Wave/>
