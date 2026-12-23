@@ -1,25 +1,16 @@
-name: Verify privacy-consent preview
+name: Check Vercel function region
 on:
   push:
     branches: [verify-en-report]
 jobs:
-  verify:
+  region:
     runs-on: ubuntu-latest
-    env:
-      URL: https://nae-mom-bogoseo-git-privacy-consent-breathe-books.vercel.app
     steps:
-      - uses: actions/checkout@v4
-      - name: Privacy policy page is live
+      - name: Read x-vercel-id (edge::function region)
         run: |
-          code=$(curl -sS -o p.html -w '%{http_code}' "$URL/privacy.html"); echo "HTTP $code"
-          test "$code" = 200 && grep -q "국외 이전" p.html && grep -q "International transfers" p.html && echo "PASS privacy page KR+EN"
-      - name: Without consent the server refuses (no AI call)
-        run: |
-          code=$(curl -sS -o r1.json -w '%{http_code}' -X POST "$URL/api/report" -H "Content-Type: application/json" -H "Origin: $URL" --data @.verify/no-consent.json)
-          echo "HTTP $code $(cat r1.json)"; test "$code" = 400 && grep -q consent_required r1.json && echo "PASS refused without consent"
-      - name: With consent the real AI report is created
-        run: |
-          code=$(curl -sS -o resp.json -w '%{http_code}' -X POST "$URL/api/report" -H "Content-Type: application/json" -H "Origin: $URL" --data @.verify/with-consent.json --max-time 90)
-          echo "HTTP $code"; head -c 200 resp.json; echo; test "$code" = 200
-      - name: Check report and citations
-        run: node .verify/check.js resp.json
+          for URL in https://nae-mom-bogoseo.vercel.app https://nae-mom-bogoseo-git-privacy-consent-breathe-books.vercel.app; do
+            for i in 1 2 3; do
+              curl -sS -o /dev/null -D h.txt -X POST "$URL/api/report" -H "Content-Type: application/json" -H "Origin: $URL" --data '{}'
+              echo "$URL -> $(grep -i '^x-vercel-id' h.txt | tr -d '\r')"
+            done
+          done
