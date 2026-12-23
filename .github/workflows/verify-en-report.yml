@@ -1,16 +1,30 @@
-name: Check Vercel function region
+name: Verify production after privacy-consent release
 on:
   push:
     branches: [verify-en-report]
 jobs:
-  region:
+  verify:
     runs-on: ubuntu-latest
+    env:
+      URL: https://nae-mom-bogoseo.vercel.app
     steps:
-      - name: Read x-vercel-id (edge::function region)
+      - uses: actions/checkout@v4
+      - name: Privacy policy live with confirmed regions
         run: |
-          for URL in https://nae-mom-bogoseo.vercel.app https://nae-mom-bogoseo-git-privacy-consent-breathe-books.vercel.app; do
-            for i in 1 2 3; do
-              curl -sS -o /dev/null -D h.txt -X POST "$URL/api/report" -H "Content-Type: application/json" -H "Origin: $URL" --data '{}'
-              echo "$URL -> $(grep -i '^x-vercel-id' h.txt | tr -d '\r')"
-            done
-          done
+          code=$(curl -sS -o p.html -w '%{http_code}' "$URL/privacy.html"); echo "HTTP $code"
+          test "$code" = 200 && grep -q "us-east-1" p.html && grep -q "iad1" p.html && grep -q "국외 이전" p.html && grep -q "International transfers" p.html && ! grep -q "Draft" p.html && echo "PASS privacy page (regions, KR+EN, no draft)"
+      - name: App bundle contains consent screen
+        run: |
+          js=$(curl -sS "$URL/asset-manifest.json" | python3 -c "import sys,json;print(json.load(sys.stdin)['files']['main.js'])"); echo "bundle $js"
+          curl -sS "$URL$js" -o main.js
+          grep -q "동의하고 보내기" main.js && grep -q "Agree and send" main.js && ! grep -q "window.confirm" main.js && echo "PASS consent screen in bundle, no window.confirm"
+      - name: Without consent the server refuses
+        run: |
+          code=$(curl -sS -o r1.json -w '%{http_code}' -X POST "$URL/api/report" -H "Content-Type: application/json" -H "Origin: $URL" --data @.verify/no-consent.json)
+          echo "HTTP $code $(cat r1.json)"; test "$code" = 400 && grep -q consent_required r1.json && echo "PASS refused without consent"
+      - name: With consent the real AI report is created
+        run: |
+          code=$(curl -sS -o resp.json -w '%{http_code}' -X POST "$URL/api/report" -H "Content-Type: application/json" -H "Origin: $URL" --data @.verify/with-consent.json --max-time 90)
+          echo "HTTP $code"; test "$code" = 200
+      - name: Check report and citations
+        run: node .verify/check.js resp.json
